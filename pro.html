@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b16">
+<title>CodeMaster | المنصة التعليمية</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+<style>
+:root{
+ --bg:#070b16;
+ --bg2:#0c111b;
+ --panel:#101727;
+ --panel2:#131d30;
+ --border:rgba(255,255,255,.09);
+ --text:#f4f7fc;
+ --muted:#91a0b6;
+ --cyan:#42e5d4;
+ --blue:#57a6ff;
+ --green:#42d99a;
+ --purple:#9875ff;
+ --danger:#ff647c;
+ --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:'Cairo',sans-serif;
+ line-height:1.7;
+ overflow-x:hidden;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(66,229,212,.25)}
+.container{width:min(1180px,92%);margin:auto}
+.section{padding:85px 0}
+.section-head{text-align:center;margin-bottom:42px}
+.section-head small{color:var(--cyan);font-weight:800;letter-spacing:1px}
+.section-head h2{font-size:clamp(25px,4vw,38px);font-weight:900;margin:8px 0}
+.section-head p{color:var(--muted);max-width:620px;margin:auto}
+.gradient-text{
+ background:linear-gradient(100deg,var(--cyan),var(--blue),var(--purple));
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.glass{
+ background:rgba(16,23,39,.82);
+ border:1px solid var(--border);
+ backdrop-filter:blur(16px);
+}
+.primary-btn{
+ border:0;border-radius:13px;padding:12px 21px;
+ color:#06111b;font-weight:900;
+ background:linear-gradient(110deg,var(--cyan),var(--blue));
+ transition:.25s;display:inline-flex;align-items:center;
+ justify-content:center;gap:9px;
+}
+.primary-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #42e5d433}
+.secondary-btn{
+ border:1px solid var(--border);background:#ffffff08;
+ color:var(--text);border-radius:13px;padding:11px 19px;
+ font-weight:800;transition:.25s;
+}
+.secondary-btn:hover{border-color:var(--cyan);background:#42e5d410}
+
+/* PREMIUM PRO LOADER */
+.loader-screen{
+ position:fixed;inset:0;z-index:9999;
+ display:grid;place-items:center;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 45%,#123b50 0%,#10152b 35%,#060914 75%);
+ transition:opacity .8s ease,visibility .8s ease;
+}
+.loader-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-screen::before,.loader-screen::after{
+ content:"";position:absolute;width:420px;height:420px;
+ border:1px solid #42e5d415;border-radius:50%;
+ animation:proOrbit 8s linear infinite;
+}
+.loader-screen::after{
+ width:560px;height:560px;border-color:#9875ff15;
+ animation-direction:reverse;
+}
+.loader-content{
+ position:relative;z-index:2;text-align:center;
+ width:min(360px,88%);
+}
+.loader-logo{
+ width:105px;height:105px;margin:0 auto 25px;
+ border:1px solid #42e5d477;border-radius:32px;
+ display:grid;place-items:center;font-size:39px;font-weight:900;
+ color:var(--cyan);
+ background:linear-gradient(145deg,#42e5d422,#57a6ff12);
+ box-shadow:0 0 25px #42e5d433,0 0 70px #57a6ff22,inset 0 0 30px #42e5d415;
+ position:relative;animation:proFloat 2.5s ease-in-out infinite;
+}
+.loader-logo::before{
+ content:"";position:absolute;inset:-10px;
+ border:2px solid transparent;border-top-color:var(--cyan);
+ border-right-color:#57a6ff;border-radius:38px;
+ animation:proSpin 3s linear infinite;
+}
+.loader-logo::after{
+ content:"";position:absolute;inset:-19px;
+ border:1px solid #9875ff55;border-radius:43px;
+ animation:proPulse 2s ease-out infinite;
+}
+.loader-pro-badge{
+ display:inline-flex;align-items:center;gap:7px;
+ padding:7px 17px;margin-bottom:15px;
+ border:1px solid #f5c96b66;border-radius:30px;
+ color:#ffd778;background:linear-gradient(90deg,#f5c96b18,#ff9d3618);
+ box-shadow:0 0 25px #f5c96b18;
+ font-size:11px;font-weight:900;letter-spacing:2px;
+}
+.loader-content h2{
+ font-family:'Space Grotesk','Cairo',sans-serif;
+ font-size:29px;font-weight:900;color:#fff;
+}
+.loader-success{
+ font-size:16px;font-weight:800;color:var(--cyan);
+ margin:8px 0;
+}
+.loader-content p{
+ color:#9eacc2;font-size:12px;
+ margin-bottom:25px;line-height:1.9;
+}
+.loader-track{
+ height:7px;border-radius:20px;
+ background:#ffffff12;overflow:hidden;
+ box-shadow:0 0 15px #42e5d410;
+}
+.loader-progress{
+ height:100%;width:0;border-radius:20px;
+ background:linear-gradient(90deg,#42e5d4,#57a6ff,#9875ff,#42e5d4);
+ background-size:200% 100%;
+ animation:proLoading 2.2s ease forwards,proGradient 2s linear infinite;
+ box-shadow:0 0 15px #42e5d477;
+}
+.loader-caption{font-size:11px;color:#71849e;margin-top:13px}
+@keyframes proLoading{to{width:100%}}
+@keyframes proGradient{to{background-position:200% 0}}
+@keyframes proFloat{50%{transform:translateY(-9px) scale(1.03)}}
+@keyframes proSpin{to{transform:rotate(360deg)}}
+@keyframes proPulse{
+ 0%{transform:scale(.9);opacity:.7}
+ 100%{transform:scale(1.25);opacity:0}
+}
+@keyframes proOrbit{to{transform:rotate(360deg)}}/* HEADER */
+.header{
+ position:sticky;top:0;z-index:1000;
+ background:rgba(7,11,22,.88);
+ border-bottom:1px solid var(--border);
+ backdrop-filter:blur(18px);
+}
+.header-inner{
+ min-height:78px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-icon{
+ width:43px;height:43px;border-radius:13px;
+ display:grid;place-items:center;font-size:19px;font-weight:900;
+ color:#06111b;background:linear-gradient(135deg,var(--cyan),var(--blue));
+ box-shadow:0 5px 22px #42e5d422;
+}
+.brand-name{
+ font-family:'Space Grotesk','Cairo',sans-serif;
+ font-weight:900;font-size:20px;
+}
+.brand-sub{font-size:10px;color:var(--muted);margin-top:-5px}
+.header-search{
+ flex:1;max-width:470px;display:flex;align-items:center;
+ border:1px solid var(--border);background:#ffffff08;
+ border-radius:13px;overflow:hidden;
+}
+.header-search input{
+ width:100%;min-width:0;background:transparent;border:0;
+ outline:0;color:var(--text);padding:11px 14px;
+}
+.header-search input::placeholder{color:#718096}
+.search-btn{
+ border:0;background:linear-gradient(120deg,var(--cyan),var(--blue));
+ color:#07111d;padding:11px 16px;font-weight:900;
+}
+.header-actions{display:flex;align-items:center;gap:10px}
+.language-btn,.logout-btn{
+ border:1px solid var(--border);background:#ffffff08;
+ color:var(--text);border-radius:12px;padding:9px 13px;
+ font-weight:800;white-space:nowrap;transition:.2s;
+}
+.language-btn:hover,.logout-btn:hover{border-color:var(--cyan)}
+
+/* HERO */
+.hero{
+ position:relative;overflow:hidden;padding:75px 0 65px;
+ background:
+ radial-gradient(ellipse at 15% 30%,#174b6533,transparent 42%),
+ radial-gradient(ellipse at 85% 70%,#5943a522,transparent 40%);
+}
+.hero:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:linear-gradient(#ffffff06 1px,transparent 1px),
+ linear-gradient(90deg,#ffffff06 1px,transparent 1px);
+ background-size:48px 48px;
+ mask-image:linear-gradient(to bottom,black,transparent);
+}
+.hero-inner{
+ position:relative;display:grid;grid-template-columns:1.1fr .9fr;
+ align-items:center;gap:45px;
+}
+.hero-tag{
+ display:inline-flex;align-items:center;gap:8px;
+ border:1px solid #42e5d444;background:#42e5d40c;
+ color:var(--cyan);border-radius:30px;padding:7px 14px;
+ font-size:12px;font-weight:800;margin-bottom:20px;
+}
+.hero-tag span{
+ width:7px;height:7px;border-radius:50%;
+ background:var(--green);box-shadow:0 0 12px var(--green);
+}
+.hero h1{font-size:clamp(34px,5vw,57px);line-height:1.35;font-weight:900}
+.hero-desc{color:var(--muted);font-size:16px;max-width:590px;margin:17px 0 25px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero-visual{min-height:330px;display:grid;place-items:center;position:relative}
+.code-art{
+ width:min(430px,100%);border:1px solid #ffffff1a;
+ border-radius:20px;background:#0b1220;
+ box-shadow:0 25px 80px #0008;overflow:hidden;transform:rotate(-2deg);
+}
+.code-art-head{
+ display:flex;align-items:center;gap:7px;padding:14px 17px;
+ border-bottom:1px solid var(--border);color:var(--muted);font-size:11px;
+}
+.dot{width:9px;height:9px;border-radius:50%;background:#ff657a}
+.dot:nth-child(2){background:#ffc45c}
+.dot:nth-child(3){background:#42d99a}
+.code-art-body{
+ padding:25px 22px;font-family:monospace;font-size:14px;
+ line-height:2.1;direction:ltr;text-align:left;
+}
+.code-art-body .purple{color:#bd9cff}
+.code-art-body .cyan{color:#55dfd2}
+.code-art-body .green{color:#a1e6a8}
+.float-chip{
+ position:absolute;padding:10px 15px;border-radius:13px;
+ background:#111d2d;border:1px solid var(--border);
+ font-size:12px;font-weight:800;box-shadow:0 12px 35px #0005;
+ animation:chipFloat 4s ease-in-out infinite;
+}
+.chip-one{top:12%;right:0;color:#ff9a67}
+.chip-two{bottom:12%;left:0;color:var(--cyan);animation-delay:1s}
+@keyframes chipFloat{50%{transform:translateY(-12px)}}
+
+/* STATS */
+.stats{padding:20px 0 45px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.stat-card{
+ padding:20px;border:1px solid var(--border);
+ background:linear-gradient(145deg,#111b2c,#0c1321);
+ border-radius:17px;text-align:center;
+}
+.stat-number{font-size:25px;font-weight:900;color:var(--cyan)}
+.stat-label{font-size:12px;color:var(--muted)}/* COURSES */
+.courses-section{padding-top:65px}
+.course-toolbar{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;margin-bottom:25px;flex-wrap:wrap;
+}
+.course-count{color:var(--muted);font-size:13px}
+
+/* 3 CARDS ON DESKTOP */
+.course-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:22px;
+}
+
+/* COURSE CARD */
+.course-card{
+ position:relative;overflow:hidden;
+ display:flex;flex-direction:column;
+ align-items:center;text-align:center;
+ min-height:350px;padding:25px 22px;
+ border:1px solid var(--border);
+ border-radius:22px;
+ background:linear-gradient(145deg,#142138,#0c1422);
+ transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.course-card:before{
+ content:"";position:absolute;width:190px;height:190px;
+ border-radius:50%;filter:blur(60px);opacity:.13;
+ top:-100px;left:50%;
+ transform:translateX(-50%);
+ background:var(--course-color,var(--cyan));
+ transition:.3s;
+}
+.course-card:hover{
+ transform:translateY(-8px);
+ border-color:color-mix(in srgb,var(--course-color,var(--cyan)) 60%,transparent);
+ box-shadow:0 20px 50px #0006;
+}
+.course-card:hover:before{opacity:.3}
+
+/* LANGUAGE IMAGE AT THE TOP */
+.course-top{
+ position:relative;width:100%;
+ display:flex;align-items:center;
+ justify-content:center;
+ margin-bottom:18px;
+}
+.course-icon{
+ width:112px;height:112px;
+ display:grid;place-items:center;
+ border-radius:27px;
+ font-size:67px;
+ color:var(--course-color,var(--cyan));
+ background:color-mix(in srgb,var(--course-color,var(--cyan)) 12%,#101827);
+ border:1px solid color-mix(in srgb,var(--course-color,var(--cyan)) 35%,transparent);
+ box-shadow:0 12px 35px color-mix(in srgb,var(--course-color,var(--cyan)) 12%,transparent);
+ transition:.3s;
+}
+.course-card:hover .course-icon{
+ transform:translateY(-5px) scale(1.04);
+ box-shadow:0 15px 40px color-mix(in srgb,var(--course-color,var(--cyan)) 22%,transparent);
+}
+.course-symbol{display:none}
+
+.course-card h3{
+ position:relative;font-size:23px;font-weight:900;
+ margin:0 0 8px;
+}
+.course-card p{
+ position:relative;color:var(--muted);
+ font-size:13px;line-height:2;
+ min-height:58px;margin-bottom:20px;
+}
+.course-meta{display:none}
+.course-level{display:none}
+.level-dot{display:none}
+
+.course-open{
+ position:relative;width:100%;margin-top:auto;
+ padding:12px;border:1px solid #42e5d455;
+ border-radius:13px;
+ background:linear-gradient(110deg,#42e5d418,#57a6ff12);
+ color:var(--cyan);font-weight:900;
+ transition:.25s;
+}
+.course-open:hover{
+ background:linear-gradient(110deg,var(--cyan),var(--blue));
+ color:#07111b;transform:translateY(-2px);
+ box-shadow:0 9px 25px #42e5d422;
+}
+.course-card[hidden]{display:none}
+.no-results{
+ display:none;text-align:center;padding:35px;
+ color:var(--muted);
+ border:1px dashed var(--border);border-radius:18px;
+}
+
+/* LEARNING PATH */
+.learning-path{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:13px;position:relative;
+}
+.path-step{
+ position:relative;padding:21px 17px;
+ background:#101a2a;border:1px solid var(--border);
+ border-radius:17px;text-align:center;
+}
+.path-number{
+ width:36px;height:36px;margin:0 auto 12px;
+ border-radius:12px;display:grid;place-items:center;
+ color:#07111b;background:linear-gradient(135deg,var(--cyan),var(--blue));
+ font-weight:900;
+}
+.path-step h3{font-size:15px;margin-bottom:5px}
+.path-step p{font-size:11px;color:var(--muted)}
+.path-arrow{color:var(--cyan);font-size:20px;align-self:center;text-align:center}/* FAQ */
+.faq-list{max-width:800px;margin:auto;display:grid;gap:12px}
+.faq-item{
+ border:1px solid var(--border);border-radius:15px;
+ background:#101827;overflow:hidden;
+}
+.faq-question{
+ width:100%;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;
+ padding:17px 19px;background:transparent;
+ border:0;color:var(--text);text-align:right;font-weight:800;
+}
+.faq-question span:last-child{
+ color:var(--cyan);font-size:20px;transition:.2s;
+}
+.faq-answer{
+ max-height:0;overflow:hidden;color:var(--muted);
+ padding:0 19px;font-size:13px;
+ transition:max-height .3s,padding .3s;
+}
+.faq-item.active .faq-answer{max-height:160px;padding:0 19px 18px}
+.faq-item.active .faq-question span:last-child{transform:rotate(45deg)}
+
+/* CONTACT & FOOTER */
+.contact-box{
+ padding:35px;border-radius:23px;
+ border:1px solid #42e5d433;
+ background:radial-gradient(circle at 10% 10%,#42e5d418,transparent 45%),#101827;
+ text-align:center;
+}
+.contact-box h2{font-size:27px;margin-bottom:8px}
+.contact-box p{color:var(--muted);margin-bottom:20px}
+.footer{
+ padding:28px 0;border-top:1px solid var(--border);
+ color:var(--muted);font-size:12px;text-align:center;
+}
+
+/* PLAYGROUND */
+.playground-overlay{
+ position:fixed;inset:0;z-index:2000;
+ background:#02050bd9;backdrop-filter:blur(9px);
+ display:none;align-items:center;justify-content:center;padding:18px;
+}
+.playground-overlay.show{display:flex}
+.playground{
+ width:min(1250px,100%);height:min(850px,94vh);
+ background:#0b111d;border:1px solid #ffffff1c;
+ border-radius:20px;overflow:hidden;
+ display:flex;flex-direction:column;
+ box-shadow:0 30px 100px #000b;
+}
+.playground.fullscreen{
+ position:fixed;inset:10px;width:auto;height:auto;border-radius:15px;
+}
+.playground-header{
+ min-height:64px;padding:11px 16px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;background:#111a29;border-bottom:1px solid var(--border);
+}
+.play-title{display:flex;align-items:center;gap:11px}
+.play-logo{
+ width:38px;height:38px;border-radius:11px;
+ display:grid;place-items:center;
+ background:#42e5d418;color:var(--cyan);
+ font-size:18px;font-weight:900;
+}
+.play-title strong{display:block;font-size:14px}
+.play-title small{display:block;color:var(--muted);font-size:10px}
+.play-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.tool-btn{
+ border:1px solid var(--border);border-radius:9px;
+ padding:8px 11px;background:#ffffff08;color:var(--text);
+ font-size:11px;font-weight:800;transition:.2s;
+}
+.tool-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.tool-btn.run{background:var(--green);color:#06150e;border-color:var(--green)}
+.tool-btn.close:hover{border-color:var(--danger);color:var(--danger)}.playground-main{
+ flex:1;min-height:0;display:grid;
+ grid-template-columns:1fr 1fr;
+}
+.editor-side,.preview-side{
+ min-width:0;min-height:0;display:flex;flex-direction:column;
+}
+.editor-side{border-left:1px solid var(--border)}
+.editor-toolbar{
+ display:flex;align-items:center;justify-content:space-between;
+ background:#101827;border-bottom:1px solid var(--border);
+ min-height:48px;padding:6px 10px;gap:8px;
+}
+.editor-tabs{display:flex;gap:5px}
+.editor-tab{
+ padding:8px 13px;border:0;border-radius:8px;
+ color:var(--muted);background:transparent;
+ font-size:12px;font-weight:800;
+}
+.editor-tab.active{background:#42e5d418;color:var(--cyan)}
+.editor-status{font-size:10px;color:var(--muted)}
+.editor-workspace{
+ flex:1;min-height:0;display:flex;direction:ltr;
+ background:#080e18;overflow:hidden;
+}
+.line-numbers{
+ width:42px;flex-shrink:0;padding:15px 8px;
+ color:#52647d;background:#0b1320;
+ border-right:1px solid #ffffff0b;
+ text-align:right;font:12px/1.8 monospace;
+ overflow:hidden;user-select:none;white-space:pre;
+}
+.editor-input{
+ flex:1;min-width:0;height:100%;resize:none;
+ border:0;outline:0;background:transparent;color:#d9e7fa;
+ padding:15px 13px;font:13px/1.8 Consolas,Monaco,monospace;
+ tab-size:2;white-space:pre;overflow:auto;caret-color:var(--cyan);
+}
+.editor-input::selection{background:#57a6ff55}
+.editor-input[hidden]{display:none}
+.preview-toolbar{
+ min-height:48px;padding:7px 12px;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--border);background:#101827;
+}
+.preview-toolbar strong{font-size:12px}
+.preview-toolbar small{font-size:10px;color:var(--muted)}
+.preview-frame{flex:1;width:100%;border:0;background:#fff}
+.terminal{
+ height:115px;flex-shrink:0;background:#080e18;
+ border-top:1px solid var(--border);padding:10px 14px;
+ overflow:auto;color:#8da2bd;
+ font:11px/1.8 monospace;direction:ltr;text-align:left;
+}
+.terminal-head{color:var(--cyan);margin-bottom:5px}
+.terminal-line.success{color:var(--green)}
+.terminal-line.error{color:var(--danger)}
+
+/* FLOATING EDITOR BUTTON */
+.floating-editor{
+ position:fixed;bottom:23px;left:23px;z-index:900;
+ width:59px;height:59px;border:1px solid #42e5d477;
+ border-radius:19px;background:linear-gradient(135deg,#142c40,#102031);
+ color:var(--cyan);font-size:25px;
+ box-shadow:0 8px 30px #0008,0 0 25px #42e5d422;
+ transition:.25s;
+}
+.floating-editor:hover{transform:translateY(-5px) rotate(-5deg)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s}
+.reveal.visible{opacity:1;transform:translateY(0)}/* RESPONSIVE */
+@media(max-width:950px){
+ .hero-inner{grid-template-columns:1fr 1fr;gap:20px}
+ .course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .learning-path{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+ .header-inner{min-height:70px;gap:9px;flex-wrap:wrap;padding:10px 0}
+ .brand-name{font-size:17px}
+ .brand-icon{width:39px;height:39px}
+ .header-search{order:3;max-width:none;flex-basis:100%}
+ .header-actions{margin-right:auto}
+ .language-btn,.logout-btn{padding:8px 10px;font-size:11px}
+ .hero{padding:55px 0 40px}
+ .hero-inner{grid-template-columns:1fr;text-align:center}
+ .hero-desc{margin:15px auto 23px}
+ .hero-buttons{justify-content:center}
+ .hero-visual{min-height:270px;margin-top:5px}
+ .code-art{max-width:390px}
+ .stats-grid{gap:8px}
+ .stat-card{padding:14px 7px}
+ .stat-number{font-size:20px}
+ .stat-label{font-size:10px}
+ .section{padding:60px 0}
+ .section-head{margin-bottom:28px}
+
+ /* ONE COURSE CARD ON MOBILE */
+ .course-grid{grid-template-columns:1fr;gap:16px}
+ .course-card{min-height:320px;padding:23px}
+ .course-icon{width:105px;height:105px;font-size:62px}
+ .course-card h3{font-size:21px}
+ .course-card p{font-size:13px;min-height:0}
+
+ .playground-overlay{padding:0}
+ .playground{height:100dvh;width:100%;border-radius:0}
+ .playground-header{padding:9px;flex-wrap:wrap}
+ .play-title{gap:7px}
+ .play-actions{gap:4px}
+ .tool-btn{padding:7px 8px;font-size:10px}
+ .playground-main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+ .editor-side{border-left:0;border-bottom:1px solid var(--border)}
+ .terminal{height:82px}
+ .editor-input{font-size:12px}
+ .line-numbers{font-size:11px}
+ .preview-toolbar{min-height:39px}
+ .floating-editor{width:53px;height:53px;bottom:15px;left:15px}
+}
+@media(max-width:420px){
+ .learning-path{grid-template-columns:1fr 1fr}
+ .path-step{padding:15px 9px}
+ .path-step h3{font-size:13px}
+ .hero h1{font-size:34px}
+ .chip-one{right:-5px}
+ .chip-two{left:-5px}
+ .editor-tab{padding:7px 9px;font-size:10px}
+}
+</style>
+</head><body>
+
+<!-- PREMIUM PRO LOADER -->
+<div class="loader-screen" id="loaderScreen">
+ <div class="loader-content">
+
+  <div class="loader-pro-badge">
+   <span>★</span>
+   <span>PRO MEMBER</span>
+  </div>
+
+  <div class="loader-logo">&lt;/&gt;</div>
+
+  <h2>CodeMaster</h2>
+
+  <div class="loader-success">
+   تم تفعيل اشتراك PRO بنجاح
+  </div>
+
+  <p>
+   أهلًا بك في تجربة CodeMaster PRO
+   <br>
+   جاري تجهيز جميع أدواتك التعليمية...
+  </p>
+
+  <div class="loader-track">
+   <div class="loader-progress"></div>
+  </div>
+
+  <div class="loader-caption">
+   جاري تجهيز حسابك المميز...
+  </div>
+
+ </div>
+</div>
+
+<header class="header">
+ <div class="container header-inner">
+
+  <a href="index.html" class="brand">
+   <div class="brand-icon">&lt;/&gt;</div>
+   <div>
+    <div class="brand-name">CodeMaster</div>
+    <div class="brand-sub" data-ar="منصتك لتعلم البرمجة" data-en="Your programming platform">منصتك لتعلم البرمجة</div>
+   </div>
+  </a>
+
+  <div class="header-search">
+   <button class="search-btn" onclick="searchPage()" aria-label="بحث">⌕</button>
+   <input id="courseSearch" type="search"
+    placeholder="ابحث عن لغة أو كورس..."
+    data-placeholder-ar="ابحث عن لغة أو كورس..."
+    data-placeholder-en="Search for a language or course..."
+    onkeydown="if(event.key==='Enter')searchPage()">
+  </div>
+
+  <div class="header-actions">
+   <button class="language-btn" id="languageButton" onclick="toggleLanguage()">🌐 AR</button>
+   <button class="logout-btn" onclick="logout()" data-ar="الرئيسية ↗" data-en="Home ↗">الرئيسية ↗</button>
+  </div>
+
+ </div>
+</header>
+
+<main>
+
+<section class="hero">
+ <div class="container hero-inner">
+
+  <div class="hero-content reveal">
+   <div class="hero-tag">
+    <span></span>
+    <b data-ar="من هنا تبدأ رحلتك البرمجية" data-en="Your coding journey starts here">من هنا تبدأ رحلتك البرمجية</b>
+   </div>
+
+   <h1 data-ar="مستقبلك يبدأ من <span class='gradient-text'>سطر كود</span>" data-en="Your future starts with <span class='gradient-text'>one line of code</span>">
+    مستقبلك يبدأ من <span class="gradient-text">سطر كود</span>
+   </h1>
+
+   <p class="hero-desc"
+    data-ar="اتعلم البرمجة خطوة بخطوة، وابدأ من الصفر لحد ما تقدر تبني مشاريعك بنفسك. اختار الكورس وابدأ التطبيق."
+    data-en="Learn programming step by step, start from zero, and build your own projects. Choose a course and start practicing.">
+    اتعلم البرمجة خطوة بخطوة، وابدأ من الصفر لحد ما تقدر تبني مشاريعك بنفسك. اختار الكورس وابدأ التطبيق.
+   </p>
+
+   <div class="hero-buttons">
+    <button class="primary-btn" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})"
+     data-ar="ابدأ رحلتك الآن ←" data-en="Start learning →">ابدأ رحلتك الآن ←</button>
+
+    <button class="secondary-btn" onclick="openPlayground()"
+     data-ar="جرّب محرر الأكواد" data-en="Try the code editor">جرّب محرر الأكواد</button>
+   </div>
+  </div>
+
+  <div class="hero-visual reveal">
+   <div class="float-chip chip-one">HTML5 · CSS3</div>
+   <div class="float-chip chip-two">Build Something Great</div>
+
+   <div class="code-art">
+    <div class="code-art-head">
+     <i class="dot"></i><i class="dot"></i><i class="dot"></i>
+     <span style="margin-left:auto">my-first-project.html</span>
+    </div>
+
+    <div class="code-art-body">
+     <div><span class="purple">&lt;html&gt;</span></div>
+     <div>&nbsp;&nbsp;<span class="purple">&lt;body&gt;</span></div>
+     <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="purple">&lt;h1&gt;</span></div>
+     <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cyan">Hello, World!</span></div>
+     <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="purple">&lt;/h1&gt;</span></div>
+     <div>&nbsp;&nbsp;<span class="purple">&lt;/body&gt;</span></div>
+     <div><span class="purple">&lt;/html&gt;</span></div>
+     <div style="color:#70839e;margin-top:8px">/* Your journey begins here */</div>
+    </div>
+   </div>
+  </div>
+
+ </div>
+</section><section class="stats">
+ <div class="container stats-grid">
+  <div class="stat-card reveal">
+   <div class="stat-number">06</div>
+   <div class="stat-label" data-ar="لغات برمجة متاحة" data-en="Programming languages">لغات برمجة متاحة</div>
+  </div>
+
+  <div class="stat-card reveal">
+   <div class="stat-number">PRO</div>
+   <div class="stat-label" data-ar="تجربة تعلم مميزة" data-en="Premium learning experience">تجربة تعلم مميزة</div>
+  </div>
+
+  <div class="stat-card reveal">
+   <div class="stat-number">LIVE</div>
+   <div class="stat-label" data-ar="محرر أكواد تفاعلي" data-en="Interactive code editor">محرر أكواد تفاعلي</div>
+  </div>
+ </div>
+</section>
+
+<section class="section courses-section" id="courses">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <small data-ar="اختر طريقك" data-en="CHOOSE YOUR PATH">اختر طريقك</small>
+
+   <h2 data-ar="ابدأ تعلم <span class='gradient-text'>البرمجة</span>" data-en="Start learning <span class='gradient-text'>programming</span>">
+    ابدأ تعلم <span class="gradient-text">البرمجة</span>
+   </h2>
+
+   <p data-ar="اختار اللغة اللي حابب تتعلمها، وابدأ من الأساسيات لحد التطبيق العملي."
+    data-en="Choose the language you want to learn, from fundamentals to practical projects.">
+    اختار اللغة اللي حابب تتعلمها، وابدأ من الأساسيات لحد التطبيق العملي.
+   </p>
+  </div>
+
+  <div class="course-toolbar">
+   <div class="course-count" id="courseCount">عرض 6 كورسات</div>
+   <button class="secondary-btn" onclick="resetSearch()"
+    data-ar="عرض كل الكورسات ↻" data-en="Show all courses ↻">عرض كل الكورسات ↻</button>
+  </div>
+
+  <div class="course-grid" id="courseGrid">
+
+   <!-- HTML -->
+   <article class="course-card reveal" data-name="html اتش تي ام ال html5">
+    <div class="course-top">
+     <div class="course-icon" style="--course-color:#ff8058">
+      <i class="devicon-html5-plain"></i>
+     </div>
+    </div>
+
+    <h3>HTML</h3>
+
+    <p data-ar="اتعلم بناء هيكل صفحات الويب وتنظيم المحتوى والعناصر."
+     data-en="Learn to build web page structures and organize content and elements.">
+     اتعلم بناء هيكل صفحات الويب وتنظيم المحتوى والعناصر.
+    </p>
+
+    <button class="course-open" onclick="openCourse('html1.html')"
+     data-ar="ابدأ الكورس ←" data-en="Start course →">ابدأ الكورس ←</button>
+   </article>
+
+   <!-- CSS -->
+   <article class="course-card reveal" data-name="css سي اس اس تنسيق">
+    <div class="course-top">
+     <div class="course-icon" style="--course-color:#579cff">
+      <i class="devicon-css3-plain"></i>
+     </div>
+    </div>
+
+    <h3>CSS</h3>
+
+    <p data-ar="حوّل صفحاتك لتصميمات جميلة باستخدام الألوان والتنسيقات والحركة."
+     data-en="Style your pages with colors, layouts, and animations.">
+     حوّل صفحاتك لتصميمات جميلة باستخدام الألوان والتنسيقات والحركة.
+    </p>
+
+    <button class="course-open" onclick="openCourse('css1.html')"
+     data-ar="ابدأ الكورس ←" data-en="Start course →">ابدأ الكورس ←</button>
+   </article>
+
+   <!-- JAVASCRIPT -->
+   <article class="course-card reveal" data-name="javascript جافا سكريبت js">
+    <div class="course-top">
+     <div class="course-icon" style="--course-color:#f5d65b">
+      <i class="devicon-javascript-plain"></i>
+     </div>
+    </div>
+
+    <h3>JavaScript</h3>
+
+    <p data-ar="أضف التفاعل والذكاء لمواقعك وتعلم أساسيات البرمجة."
+     data-en="Add interactivity to websites and learn programming fundamentals.">
+     أضف التفاعل والذكاء لمواقعك وتعلم أساسيات البرمجة.
+    </p>
+
+    <button class="course-open" onclick="openCourse('js1.html')"
+     data-ar="ابدأ الكورس ←" data-en="Start course →">ابدأ الكورس ←</button>
+   </article>
+
+   <!-- PYTHON -->
+   <article class="course-card reveal" data-name="python بايثون">
+    <div class="course-top">
+     <div class="course-icon" style="--course-color:#7bb7ed">
+      <i class="devicon-python-plain"></i>
+     </div>
+    </div>
+
+    <h3>Python</h3>
+
+    <p data-ar="ابدأ لغة سهلة وقوية واكتشف استخدامها في مجالات متعددة."
+     data-en="Start with a friendly, powerful language used across many fields.">
+     ابدأ لغة سهلة وقوية واكتشف استخدامها في مجالات متعددة.
+    </p>
+
+    <button class="course-open" onclick="openCourse('python1.html')"
+     data-ar="ابدأ الكورس ←" data-en="Start course →">ابدأ الكورس ←</button>
+   </article>
+
+   <!-- JAVA -->
+   <article class="course-card reveal" data-name="java جافا">
+    <div class="course-top">
+     <div class="course-icon" style="--course-color:#f39a68">
+      <i class="devicon-java-plain"></i>
+     </div>
+    </div>
+
+    <h3>Java</h3>
+
+    <p data-ar="تعلم أساسيات جافا وطريقة بناء البرامج والتطبيقات."
+     data-en="Learn Java fundamentals and how software applications are built.">
+     تعلم أساسيات جافا وطريقة بناء البرامج والتطبيقات.
+    </p>
+
+    <button class="course-open" onclick="openCourse('java1.html')"
+     data-ar="ابدأ الكورس ←" data-en="Start course →">ابدأ الكورس ←</button>
+   </article>
+
+   <!-- C++ -->
+   <article class="course-card reveal" data-name="c++ cpp سي بلس بلس">
+    <div class="course-top">
+     <div class="course-icon" style="--course-color:#8e9cff">
+      <i class="devicon-cplusplus-plain"></i>
+     </div>
+    </div>
+
+    <h3>C++</h3>
+
+    <p data-ar="افهم أساسيات البرمجة وتعلم بناء برامج قوية باستخدام C++."
+     data-en="Understand programming fundamentals and build powerful programs with C++.">
+     افهم أساسيات البرمجة وتعلم بناء برامج قوية باستخدام C++.
+    </p>
+
+    <button class="course-open" onclick="openCourse('cpp1.html')"
+     data-ar="ابدأ الكورس ←" data-en="Start course →">ابدأ الكورس ←</button>
+   </article>
+
+  </div>
+
+  <div class="no-results" id="noResults"
+   data-ar="مش لاقيين كورس بالاسم ده. جرّب تكتب اسم اللغة بطريقة تانية."
+   data-en="No course found. Try another language name.">
+   مش لاقيين كورس بالاسم ده. جرّب تكتب اسم اللغة بطريقة تانية.
+  </div>
+
+ </div>
+</section><section class="section">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <small data-ar="خطوة بخطوة" data-en="STEP BY STEP">خطوة بخطوة</small>
+
+   <h2 data-ar="رحلتك داخل <span class='gradient-text'>CodeMaster</span>"
+    data-en="Your <span class='gradient-text'>CodeMaster</span> journey">
+    رحلتك داخل <span class="gradient-text">CodeMaster</span>
+   </h2>
+
+   <p data-ar="اتبع خطوات بسيطة تساعدك تبدأ وتتعلم وتطبّق بنفسك."
+    data-en="Follow simple steps to learn and practice on your own.">
+    اتبع خطوات بسيطة تساعدك تبدأ وتتعلم وتطبّق بنفسك.
+   </p>
+  </div>
+
+  <div class="learning-path">
+   <div class="path-step reveal">
+    <div class="path-number">1</div>
+    <h3 data-ar="اختار اللغة" data-en="Choose a language">اختار اللغة</h3>
+    <p data-ar="حدد المجال اللي حابب تبدأ فيه." data-en="Pick the field you want to start with.">حدد المجال اللي حابب تبدأ فيه.</p>
+   </div>
+
+   <div class="path-step reveal">
+    <div class="path-number">2</div>
+    <h3 data-ar="اتعلم الأساسيات" data-en="Learn the basics">اتعلم الأساسيات</h3>
+    <p data-ar="ابدأ الدروس بالترتيب وافهم كل مفهوم." data-en="Follow lessons in order and understand each concept.">ابدأ الدروس بالترتيب وافهم كل مفهوم.</p>
+   </div>
+
+   <div class="path-step reveal">
+    <div class="path-number">3</div>
+    <h3 data-ar="طبّق بنفسك" data-en="Practice yourself">طبّق بنفسك</h3>
+    <p data-ar="استخدم محرر الأكواد وجرب أفكارك." data-en="Use the code editor to test your ideas.">استخدم محرر الأكواد وجرب أفكارك.</p>
+   </div>
+
+   <div class="path-step reveal">
+    <div class="path-number">4</div>
+    <h3 data-ar="ابنِ مشروعك" data-en="Build a project">ابنِ مشروعك</h3>
+    <p data-ar="اجمع اللي اتعلمته في مشروع عملي." data-en="Bring what you learned together in a project.">اجمع اللي اتعلمته في مشروع عملي.</p>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <small>FAQ</small>
+   <h2 data-ar="الأسئلة <span class='gradient-text'>الشائعة</span>"
+    data-en="Frequently asked <span class='gradient-text'>questions</span>">
+    الأسئلة <span class="gradient-text">الشائعة</span>
+   </h2>
+  </div>
+
+  <div class="faq-list">
+
+   <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+     <span data-ar="هل أقدر أبدأ من غير خبرة؟" data-en="Can I start with no experience?">هل أقدر أبدأ من غير خبرة؟</span>
+     <span>+</span>
+    </button>
+    <div class="faq-answer" data-ar="أيوه، الكورسات مصممة علشان تبدأ من الأساسيات وتتقدم بالتدريج."
+     data-en="Yes. The courses are designed to start with the fundamentals and progress gradually.">
+     أيوه، الكورسات مصممة علشان تبدأ من الأساسيات وتتقدم بالتدريج.
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+     <span data-ar="هل محرر الأكواد بيشتغل من الموبايل؟" data-en="Does the code editor work on mobile?">هل محرر الأكواد بيشتغل من الموبايل؟</span>
+     <span>+</span>
+    </button>
+    <div class="faq-answer" data-ar="أيوه، المحرر متجاوب مع الموبايل والتابلت والكمبيوتر."
+     data-en="Yes. The editor adapts to phones, tablets, and computers.">
+     أيوه، المحرر متجاوب مع الموبايل والتابلت والكمبيوتر.
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+     <span data-ar="هل أقدر أشوف نتيجة الكود؟" data-en="Can I preview my code?">هل أقدر أشوف نتيجة الكود؟</span>
+     <span>+</span>
+    </button>
+    <div class="faq-answer" data-ar="أيوه، اكتب HTML وCSS وJavaScript واضغط تشغيل علشان تشوف النتيجة في المعاينة."
+     data-en="Yes. Write HTML, CSS, and JavaScript, then press Run to see the preview.">
+     أيوه، اكتب HTML وCSS وJavaScript واضغط تشغيل علشان تشوف النتيجة في المعاينة.
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+     <span data-ar="هل الكورسات بتفتح في صفحات منفصلة؟" data-en="Do courses open in separate pages?">هل الكورسات بتفتح في صفحات منفصلة؟</span>
+     <span>+</span>
+    </button>
+    <div class="faq-answer" data-ar="أيوه، كل كورس بيفتح في صفحته الخاصة داخل ملفات المنصة."
+     data-en="Yes. Each course opens in its own page within the platform files.">
+     أيوه، كل كورس بيفتح في صفحته الخاصة داخل ملفات المنصة.
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="contact-box reveal">
+   <h2 data-ar="جاهز تبدأ؟" data-en="Ready to begin?">جاهز تبدأ؟</h2>
+   <p data-ar="ابدأ التعلم، وخلّي أول مشروع ليك يكون بداية طريقك."
+    data-en="Start learning and let your first project be the beginning of your journey.">
+    ابدأ التعلم، وخلّي أول مشروع ليك يكون بداية طريقك.
+   </p>
+   <a class="primary-btn" href="https://t.me/Saif57a" target="_blank" rel="noopener">Telegram ↗</a>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="footer">
+ <div class="container">© 2026 CodeMaster — <span data-ar="كل الحقوق محفوظة" data-en="All rights reserved">كل الحقوق محفوظة</span></div>
+</footer>
+
+<button class="floating-editor" onclick="openPlayground()" title="Code Editor">&lt;/&gt;</button><!-- CODE PLAYGROUND -->
+<div class="playground-overlay" id="playgroundOverlay" onclick="overlayClose(event)">
+ <section class="playground" id="playground">
+
+  <header class="playground-header">
+   <div class="play-title">
+    <div class="play-logo">&lt;/&gt;</div>
+    <div>
+     <strong>CodeMaster Editor</strong>
+     <small data-ar="مساحة التجربة والتطبيق" data-en="Practice workspace">مساحة التجربة والتطبيق</small>
+    </div>
+   </div>
+
+   <div class="play-actions">
+    <button class="tool-btn run" onclick="runCode()">▶ <span data-ar="تشغيل" data-en="Run">تشغيل</span></button>
+    <button class="tool-btn" onclick="copyCode()" data-ar="نسخ" data-en="Copy">نسخ</button>
+    <button class="tool-btn" onclick="clearCode()" data-ar="مسح" data-en="Clear">مسح</button>
+    <button class="tool-btn" onclick="toggleExpand()" id="expandBtn">⛶</button>
+    <button class="tool-btn close" onclick="closePlayground()">✕</button>
+   </div>
+  </header>
+
+  <div class="playground-main">
+
+   <div class="editor-side">
+    <div class="editor-toolbar">
+     <div class="editor-tabs">
+      <button class="editor-tab active" data-tab="html" onclick="switchEditor('html',this)">HTML</button>
+      <button class="editor-tab" data-tab="css" onclick="switchEditor('css',this)">CSS</button>
+      <button class="editor-tab" data-tab="js" onclick="switchEditor('js',this)">JS</button>
+     </div>
+     <span class="editor-status" id="editorStatus">● Ready</span>
+    </div>
+
+    <div class="editor-workspace">
+     <div class="line-numbers" id="lineNumbers">1</div>
+     <textarea class="editor-input" id="htmlEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="HTML Editor"></textarea>
+     <textarea class="editor-input" id="cssEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="CSS Editor" hidden></textarea>
+     <textarea class="editor-input" id="jsEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="JavaScript Editor" hidden></textarea>
+    </div>
+   </div>
+
+   <div class="preview-side">
+    <div class="preview-toolbar">
+     <strong data-ar="معاينة النتيجة" data-en="Live Preview">معاينة النتيجة</strong>
+     <small id="previewStatus">Preview</small>
+    </div>
+    <iframe class="preview-frame" id="previewFrame" title="Code Preview" sandbox="allow-scripts"></iframe>
+   </div>
+
+  </div>
+
+  <div class="terminal">
+   <div class="terminal-head">CODEMASTER TERMINAL</div>
+   <div id="terminalOutput"><div class="terminal-line">Ready. Write your code and press Run.</div></div>
+  </div>
+
+ </section>
+</div>
+
+<script>
+/* PREMIUM PRO LOADER */
+window.addEventListener("load",()=>{
+ const loader=document.getElementById("loaderScreen");
+ if(!loader)return;
+ setTimeout(()=>loader.classList.add("hide"),2400);
+});
+
+setTimeout(()=>{
+ const loader=document.getElementById("loaderScreen");
+ if(loader)loader.classList.add("hide");
+},5000);
+
+/* LANGUAGE */
+let currentLanguage="ar";
+
+function changeLanguage(lang){
+ currentLanguage=lang;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+
+ document.getElementById("languageButton").textContent=
+  lang==="ar"?"🌐 AR":"🌐 EN";
+
+ document.querySelectorAll("[data-ar][data-en]").forEach(el=>{
+  const value=el.getAttribute("data-"+lang);
+  if(value!==null)el.innerHTML=value;
+ });
+
+ document.querySelectorAll("[data-placeholder-ar][data-placeholder-en]").forEach(el=>{
+  el.placeholder=el.getAttribute("data-placeholder-"+lang);
+ });
+
+ updateCourseCount();
+
+ try{localStorage.setItem("codemaster-language",lang)}catch(e){}
+}
+
+function toggleLanguage(){
+ changeLanguage(currentLanguage==="ar"?"en":"ar");
+}
+
+function updateCourseCount(){
+ const count=document.querySelectorAll(".course-card:not([hidden])").length;
+ document.getElementById("courseCount").textContent=
+  currentLanguage==="ar"?"عرض "+count+" كورسات":"Showing "+count+" courses";
+}
+
+try{
+ const savedLanguage=localStorage.getItem("codemaster-language");
+ if(savedLanguage==="en")changeLanguage("en");
+}catch(e){}
+
+/* NAVIGATION */
+function logout(){window.location.href="index.html"}
+function openCourse(page){window.location.href=page}
+
+/* SEARCH */
+function normalizeText(value){
+ return value.toLowerCase()
+  .replace(/[أإآ]/g,"ا")
+  .replace(/ى/g,"ي")
+  .replace(/[ًٌٍَُِّْ]/g,"")
+  .trim();
+}
+
+function searchPage(){
+ const input=document.getElementById("courseSearch");
+ const query=normalizeText(input.value);
+ const cards=[...document.querySelectorAll(".course-card")];
+ let visible=0;
+
+ cards.forEach(card=>{
+  const name=normalizeText(card.dataset.name+" "+card.innerText);
+  const match=!query||name.includes(query);
+  card.hidden=!match;
+  if(match)visible++;
+ });
+
+ document.getElementById("noResults").style.display=visible?"none":"block";
+ document.getElementById("courseCount").textContent=
+  currentLanguage==="ar"?"تم العثور على "+visible+" كورس":"Found "+visible+" courses";
+
+ document.getElementById("courses").scrollIntoView({behavior:"smooth"});
+}
+
+function resetSearch(){
+ document.getElementById("courseSearch").value="";
+ document.querySelectorAll(".course-card").forEach(card=>card.hidden=false);
+ document.getElementById("noResults").style.display="none";
+ updateCourseCount();
+}
+
+/* FAQ */
+function toggleFaq(button){
+ const item=button.closest(".faq-item");
+ const wasActive=item.classList.contains("active");
+ document.querySelectorAll(".faq-item").forEach(x=>x.classList.remove("active"));
+ if(!wasActive)item.classList.add("active");
+}
+
+/* REVEAL */
+const revealObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   revealObserver.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+
+/* EDITOR ELEMENTS */
+const overlay=document.getElementById("playgroundOverlay");
+const playground=document.getElementById("playground");
+
+const editors={
+ html:document.getElementById("htmlEditor"),
+ css:document.getElementById("cssEditor"),
+ js:document.getElementById("jsEditor")
+};
+
+let activeEditor="html";
+
+const starterCode={
+ html:`<!DOCTYPE html>
+<html>
+<head>
+  <title>My First Page</title>
+</head>
+<body>
+  <h1>Hello CodeMaster!</h1>
+  <p>ابدأ اكتب الكود بتاعك هنا.</p>
+  <button onclick="sayHello()">اضغط هنا</button>
+</body>
+</html>`,
+ css:`body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 40px;
+  background: #f0f7ff;
+}
+
+h1 {
+  color: #1677d2;
+}
+
+button {
+  background: #1677d2;
+  color: white;
+  border: 0;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+}`,
+ js:`function sayHello() {
+  alert("أهلاً بيك في CodeMaster!");
+}`
+};
+
+Object.keys(editors).forEach(key=>{
+ editors[key].value=starterCode[key];
+
+ editors[key].addEventListener("input",()=>{
+  updateLineNumbers();
+  document.getElementById("editorStatus").textContent="● Editing";
+ });
+
+ editors[key].addEventListener("scroll",()=>{
+  document.getElementById("lineNumbers").scrollTop=editors[key].scrollTop;
+ });
+
+ editors[key].addEventListener("keydown",handleEditorKeys);
+});
+
+function openPlayground(){
+ overlay.classList.add("show");
+ document.body.style.overflow="hidden";
+ updateLineNumbers();
+ if(!document.getElementById("previewFrame").srcdoc)runCode();
+}
+
+function closePlayground(){
+ overlay.classList.remove("show");
+ playground.classList.remove("fullscreen");
+ document.body.style.overflow="";
+}
+
+function overlayClose(event){
+ if(event.target===overlay)closePlayground();
+}
+
+function toggleExpand(){
+ playground.classList.toggle("fullscreen");
+}
+
+function switchEditor(type,button){
+ activeEditor=type;
+
+ Object.keys(editors).forEach(key=>{
+  editors[key].hidden=key!==type;
+ });
+
+ document.querySelectorAll(".editor-tab").forEach(tab=>tab.classList.remove("active"));
+ button.classList.add("active");
+
+ updateLineNumbers();
+ editors[type].focus();
+}
+
+function updateLineNumbers(){
+ const editor=editors[activeEditor];
+ const count=editor.value.split("\n").length;
+ let numbers="";
+
+ for(let i=1;i<=count;i++)numbers+=i+"\n";
+
+ document.getElementById("lineNumbers").textContent=numbers.trimEnd()||"1";
+}
+
+function handleEditorKeys(event){
+ const editor=event.target;
+
+ if(event.key==="Tab"){
+  event.preventDefault();
+
+  const start=editor.selectionStart;
+  const end=editor.selectionEnd;
+
+  editor.value=editor.value.substring(0,start)+"  "+editor.value.substring(end);
+  editor.selectionStart=editor.selectionEnd=start+2;
+
+  updateLineNumbers();
+ }
+
+ if(event.ctrlKey&&event.key==="Enter"){
+  event.preventDefault();
+  runCode();
+ }
+}
+
+/* TERMINAL */
+function terminalMessage(message,type=""){
+ const line=document.createElement("div");
+ line.className="terminal-line "+type;
+ line.textContent="> "+message;
+
+ const output=document.getElementById("terminalOutput");
+ output.appendChild(line);
+ output.scrollTop=output.scrollHeight;
+}
+
+function clearTerminal(){
+ document.getElementById("terminalOutput").innerHTML=
+  '<div class="terminal-line">CODEMASTER TERMINAL — Ready</div>';
+}
+
+/* RUN CODE */
+function runCode(){
+ const html=editors.html.value;
+ const css=editors.css.value;
+ const js=editors.js.value;
+
+ const fullCode=`<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>${css}</style>
+</head>
+<body>
+${html}
+<script>
+window.onerror=function(message){
+ parent.postMessage({type:"codemaster-error",message:String(message)},"*");
+};
+try{
+ ${js}
+}catch(error){
+ parent.postMessage({type:"codemaster-error",message:error.message},"*");
+}
+<\/script>
+</body>
+</html>`;
+
+ const frame=document.getElementById("previewFrame");
+ frame.srcdoc=fullCode;
+
+ clearTerminal();
+ terminalMessage("تم إرسال الكود إلى المعاينة.");
+ terminalMessage("HTML / CSS / JavaScript ready.","success");
+
+ document.getElementById("editorStatus").textContent="● Running";
+ document.getElementById("previewStatus").textContent="Updated";
+
+ setTimeout(()=>{
+  document.getElementById("editorStatus").textContent="● Ready";
+ },1200);
+}
+
+/* RECEIVE PREVIEW ERRORS */
+window.addEventListener("message",event=>{
+ if(event.data&&event.data.type==="codemaster-error"){
+  terminalMessage("JavaScript Error: "+event.data.message,"error");
+ }
+});
+
+/* COPY */
+async function copyCode(){
+ const combined=
+  "<!-- HTML -->\n"+editors.html.value+
+  "\n\n/* CSS */\n"+editors.css.value+
+  "\n\n// JavaScript\n"+editors.js.value;
+
+ try{
+  await navigator.clipboard.writeText(combined);
+  terminalMessage("تم نسخ الأكواد بنجاح.","success");
+ }catch(error){
+  const temp=document.createElement("textarea");
+  temp.value=combined;
+  document.body.appendChild(temp);
+  temp.select();
+
+  try{
+   document.execCommand("copy");
+   terminalMessage("تم نسخ الأكواد.","success");
+  }catch(e){
+   terminalMessage("تعذر النسخ تلقائياً. حدد الكود وانسخه يدوياً.","error");
+  }
+
+  temp.remove();
+ }
+}
+
+/* CLEAR */
+function clearCode(){
+ if(!confirm(currentLanguage==="ar"?"متأكد إنك عايز تمسح الأكواد الثلاثة؟":"Clear all three editors?"))return;
+
+ Object.keys(editors).forEach(key=>editors[key].value="");
+
+ updateLineNumbers();
+ document.getElementById("previewFrame").srcdoc="";
+ clearTerminal();
+ terminalMessage("تم مسح المحررات.");
+}
+
+/* KEYBOARD SHORTCUTS */
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&overlay.classList.contains("show"))closePlayground();
+});
+
+/* INITIALIZE */
+updateLineNumbers();
+runCode();
+</script>
+
+</body>
+</html>

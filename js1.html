@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CodeMaster | JavaScript</title>
+<style>
+:root{--bg:#080b12;--panel:#111722;--line:#253348;--blue:#48a9ff;--cyan:#45e0d0;--text:#f4f7fb;--muted:#91a1b8;--green:#35d49a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#173b5c66,transparent 45%),var(--bg);color:var(--text);font-family:system-ui,Arial;line-height:1.75}button{font:inherit;cursor:pointer;border:0}header{position:sticky;top:0;z-index:5;background:#080b12ed;border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}.nav{max-width:1100px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}.logo{display:flex;align-items:center;gap:10px;font-weight:900}.mark{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#07111b;border-radius:12px;padding:4px 11px}.navbtn,.ghost{background:#151e2b;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:8px 12px}.container{max-width:1050px;margin:auto;padding:24px 16px 60px}.hero{border:1px solid #294463;background:linear-gradient(135deg,#122238,#111722 65%,#132a35);border-radius:22px;padding:22px;position:relative;overflow:hidden}.tag{color:var(--cyan);font-size:13px;font-weight:800}.hero h1{font-size:clamp(26px,5vw,38px);margin:5px 0}.hero p{color:var(--muted)}.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:#0b1320;border:1px solid #293b51;padding:9px 13px;border-radius:13px;font-size:14px}.progressbox{margin-top:18px;background:#0b1320;border:1px solid var(--line);border-radius:16px;padding:14px}.progressrow{display:flex;justify-content:space-between;font-weight:700}.bar{height:9px;background:#253247;border-radius:20px;overflow:hidden;margin-top:10px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .3s}.sectiontitle{margin:27px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.sectiontitle h2{font-size:20px;margin:0}.sectiontitle small{color:var(--muted)}.lessonlist{display:grid;gap:9px}.lesson{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid var(--line);background:linear-gradient(110deg,#111925,#101722);border-radius:15px}.lesson.available{border-color:#31537b}.lesson.completed{border-color:#21664e;background:linear-gradient(110deg,#11251f,#101722)}.lesson.locked{opacity:.56;filter:saturate(.65)}.lessoninfo{display:flex;gap:12px;align-items:center;min-width:0}.num{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#1a2c43;color:#a9d8ff;display:grid;place-items:center;font-weight:800}.completed .num{background:#163a2e;color:var(--green)}.lesson h3{font-size:15px;margin:0}.lesson p{margin:2px 0 0;color:var(--muted);font-size:12px}.start{background:linear-gradient(135deg,#278df0,#40c9dd);color:#06121b;font-weight:900;padding:8px 16px;border-radius:11px;white-space:nowrap}.start:disabled{background:#273344;color:#8494a8;cursor:not-allowed}.examrow{padding:14px;border:1px dashed #735a30;background:#1c1914;border-radius:15px;margin-top:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}.examrow button{background:#d9a54b;color:#241606;border-radius:11px;padding:9px 13px;font-weight:800}.examrow button:disabled{opacity:.5;cursor:not-allowed}.footnote,.small{color:var(--muted);font-size:13px}.view{display:none}.view.active{display:block}.back{margin-bottom:15px}.lessonview,.quizview{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:20px}.lessonview h1,.quizview h1{font-size:25px;margin:4px 0 8px}.lessonview h2{font-size:19px;margin:25px 0 8px;color:#a6d6ff}.lessonview p,.lessonview li{color:#d6e0ed}.tip{border-right:4px solid var(--cyan);background:#10252b;padding:12px;border-radius:12px;margin:15px 0}.warning{border-right:4px solid #e5ad54;background:#292117;padding:12px;border-radius:12px;margin:15px 0}.code{direction:ltr;text-align:left;white-space:pre-wrap;overflow:auto;background:#080d14;border:1px solid #25364a;border-radius:14px;padding:14px;font:14px/1.8 ui-monospace,monospace;color:#d9e9ff}.editor textarea{direction:ltr;text-align:left;min-height:170px;width:100%;background:#080d14;color:#e3efff;border:1px solid #31435b;border-radius:14px;padding:12px;font:14px/1.6 monospace}.editor button,.submitlesson,.submitquiz{background:linear-gradient(135deg,#278df0,#40c9dd);color:#06121b;padding:10px 16px;border-radius:12px;font-weight:900}.preview{background:white;color:#111;border-radius:14px;min-height:120px;padding:12px;margin-top:10px}iframe.preview{display:block;width:100%;height:240px;border:0;padding:0}.question{border:1px solid var(--line);background:#101925;padding:14px;border-radius:15px;margin:13px 0}.question h3{font-size:15px;margin:0 0 10px}.option{display:block;border:1px solid #304056;background:#111b29;border-radius:10px;padding:9px 12px;margin:7px 0;cursor:pointer}.option input{margin-left:8px}.feedback{padding:11px;border-radius:12px;margin-top:10px}.correct{background:#113326;border:1px solid #28704f}.incorrect{background:#381d22;border:1px solid #843b49}.review{border:1px solid var(--line);padding:12px;border-radius:12px;margin:10px 0}.review.good{border-color:#28704f}.review.bad{border-color:#843b49}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1a2a3b;border:1px solid #3d5a7b;padding:10px 16px;border-radius:12px;display:none;z-index:10}@media(max-width:600px){.container{padding:15px 12px 40px}.hero{padding:17px}.lesson{padding:11px}.start{padding:7px 11px}.lessonview,.quizview{padding:15px}}
+
+/* CodeMaster dark theme: keep the course and lesson screens dark */
+html, body { min-height:100%; background-color:#080b12 !important; color:#f4f7fb !important; }
+body { background-image:radial-gradient(ellipse at 80% -10%,#173b5c66,transparent 45%) !important; }
+main, .container, .view, #home, #lessonPage, #quizPage { background-color:transparent !important; color:#f4f7fb; }
+.lessonview, .quizview { background:#111722 !important; color:#f4f7fb !important; }
+.lessonview p, .lessonview li, .quizview p, .quizview label { color:#d6e0ed; }
+.question, .review, .option { background-color:#101925; color:#f4f7fb; }
+
+/* Full-screen lesson and exam layout: fit the device viewport */
+html, body { width:100%; min-width:0; overflow-x:hidden; }
+main.container:has(#lessonPage.active),
+main.container:has(#quizPage.active) {
+  width:100%; max-width:none; margin:0;
+  padding:16px clamp(12px, 2vw, 28px) 24px;
+}
+#lessonPage, #quizPage { width:100%; max-width:none; min-width:0; }
+.lessonview, .quizview {
+  width:100%; max-width:none; min-width:0;
+  min-height:calc(100vh - 112px);
+  min-height:calc(100dvh - 112px);
+  margin:0; padding:clamp(15px, 2.2vw, 26px);
+  overflow-wrap:anywhere;
+}
+.lessonview *, .quizview * { max-width:100%; }
+.lessonview .code, .quizview .code, .lessonview textarea, .quizview textarea {
+  max-width:100%; min-width:0;
+}
+@media (max-width:600px) {
+  main.container:has(#lessonPage.active),
+  main.container:has(#quizPage.active) { padding:10px 10px 18px; }
+  .lessonview, .quizview {
+    min-height:calc(100vh - 92px);
+    min-height:calc(100dvh - 92px);
+    border-radius:15px; padding:14px 12px;
+  }
+}
+
+</style></head><body><header><div class="nav"><div class="logo"><span class="mark">&lt;/&gt;</span><span>CodeMaster <small style="display:block;color:var(--muted);font-size:11px">JavaScript learning path</small></span></div><div><button class="navbtn" id="langBtn">EN</button><button class="ghost" onclick="location.href='free.html'">↩ <span data-ar="العودة" data-en="Back">العودة</span></button></div></div></header><main class="container"><div id="home" class="view active"><section class="hero"><div class="tag">CODEMASTER • FREE COURSE</div><h1 data-ar="رحلتك لتعلم JavaScript" data-en="Your JavaScript Learning Journey">رحلتك لتعلم JavaScript</h1><p data-ar="ابدأ من الصفر، وتعلّم كتابة الأوامر وإضافة التفاعل إلى صفحات الويب." data-en="Start from zero and learn to write code and add interactivity to webpages.">ابدأ من الصفر، وتعلّم كتابة الأوامر وإضافة التفاعل إلى صفحات الويب.</p><div class="stats"><div class="stat">📚 30 درس</div><div class="stat">🧪 6 اختبارات</div><div class="stat">🏁 مشروع نهائي</div></div><div class="progressbox"><div class="progressrow"><span data-ar="تقدمك في الكورس" data-en="Course progress">تقدمك في الكورس</span><span id="progressText">0 / 30</span></div><div class="bar"><div class="fill" id="progressFill"></div></div><button class="start" style="margin-top:12px" id="resumeBtn" data-ar="استكمل التعلم" data-en="Continue learning">استكمل التعلم</button></div></section><div class="sectiontitle"><h2 data-ar="مسار التعلم" data-en="Learning path">مسار التعلم</h2><small data-ar="كل درس يفتح التالي" data-en="Complete each lesson to unlock the next">كل درس يفتح التالي</small></div><div id="lessonList" class="lessonlist"></div><div id="examList"></div><p class="footnote">التقدم يُحفظ على هذا الجهاز. أكمل الدرس ثم أجب عن السؤالين لفتح الدرس التالي.</p></div><div id="lessonPage" class="view"><button class="ghost back" onclick="showHome()">← مسار الدروس</button><article class="lessonview" id="lessonContent"></article></div><div id="quizPage" class="view"><button class="ghost back" onclick="showHome()">← مسار الدروس</button><article class="quizview" id="quizContent"></article></div></main><div class="toast" id="toast"></div>
+<script>
+const lessons=[
+["ما هي JavaScript؟","دور JavaScript وكيف تضيف التفاعل للصفحات"],["ربط JavaScript بصفحة HTML","وسم script والملف الخارجي"],["كتابة الأوامر والتعليقات","التعليمات والفواصل والتعليقات"],["المتغيرات let و const","حفظ القيم واختيار المتغير المناسب"],["أنواع البيانات","النصوص والأرقام والقيم المنطقية و null و undefined"],
+["العمليات الحسابية","الجمع والطرح والضرب والقسمة وباقي القسمة"],["دمج النصوص والقوالب النصية","Concatenation و Template Literals"],["المقارنة والمساواة","المقارنات وفرق == و ==="],["الشروط if و else","تنفيذ كود حسب تحقق شرط"],["switch والمعامل الشرطي","اختيار حالة من عدة حالات"],
+["الحلقات for","تكرار الأوامر بعدد مرات معروف"],["الحلقات while","التكرار طالما الشرط صحيح"],["الدوال Functions","إنشاء أوامر قابلة لإعادة الاستخدام"],["المعاملات والقيمة المرجعة","Parameters و Arguments و return"],["النطاق Scope","المتغيرات المحلية والعامة"],
+["المصفوفات Arrays","تجميع عدة قيم في متغير واحد"],["إضافة وحذف عناصر المصفوفة","push و pop و shift و unshift"],["التكرار على المصفوفات","forEach و map و filter"],["الكائنات Objects","تجميع البيانات في خصائص وقيم"],["النصوص والتواريخ","أهم دوال String و Date"],
+["مقدمة DOM","الوصول لعناصر صفحة HTML"],["اختيار العناصر","getElementById و querySelector"],["تغيير المحتوى والتنسيق","textContent و innerHTML و style و classList"],["الأحداث Events","click و input و submit"],["النماذج والتحقق من المدخلات","قراءة البيانات والتحقق منها"],
+["التخزين المحلي Local Storage","حفظ البيانات في المتصفح"],["JSON","تحويل البيانات إلى نص والعكس"],["التعامل مع الأخطاء","try و catch وفهم رسائل الأخطاء"],["الوقت والمؤقتات","setTimeout و setInterval"],["المشروع النهائي التفاعلي","بناء قائمة مهام صغيرة تجمع المهارات"]
+];
+const content=[
+`<h2>ما هي JavaScript؟</h2><p>JavaScript لغة برمجة تُستخدم لإضافة السلوك والتفاعل إلى صفحات الويب. HTML يبني المحتوى، وJavaScript ينسّق شكله، وJavaScript تجعل الصفحة تستجيب للنقر والكتابة وتغيّر البيانات.</p><div class="tip"><b>مثال:</b> زر يغيّر نصًا، نموذج يتحقق من المدخلات، أو قائمة تضيف عنصرًا جديدًا.</div><pre class="code">console.log("Hello, CodeMaster!");</pre><p>السطر السابق يرسل رسالة إلى وحدة التحكم في أدوات المطور.</p>`,
+`<h2>ربط JavaScript بـ HTML</h2><p>يمكن كتابة الكود داخل وسم <b>script</b> أو وضعه في ملف خارجي امتداده <b>.js</b>. الملف الخارجي أسهل في التنظيم وإعادة الاستخدام.</p><pre class="code">&lt;script src="app.js" defer&gt;&lt;/script&gt;</pre><p>خاصية defer تجعل المتصفح ينفذ الملف بعد قراءة HTML، وهذا يساعد على توفر عناصر الصفحة عند تشغيل الكود.</p><div class="tip">ضع اسم الملف ومساره بشكل صحيح، مثل js/app.js إذا كان داخل مجلد js.</div>`,
+`<h2>الأوامر والتعليقات</h2><p>نكتب التعليمات واحدة بعد الأخرى. الفاصلة المنقوطة ; اختيارية في حالات كثيرة لكنها مفيدة للوضوح. التعليق لا ينفذه المتصفح.</p><pre class="code">// تعليق لسطر واحد
+/* تعليق
+   متعدد الأسطر */
+console.log("ابدأ التعلم");</pre><p>استخدم أسماء واضحة وتعليقات تشرح السبب عند الحاجة، لا تعِد كتابة الكود بالكلمات نفسها.</p>`,
+`<h2>المتغيرات let و const</h2><p>المتغير اسم نستخدمه لحفظ قيمة. استخدم <b>let</b> عندما تتوقع تغيير القيمة، و<b>const</b> عندما لن تعيد إسناد قيمة جديدة للمتغير.</p><pre class="code">let score = 10;
+score = 15;
+const course = "JavaScript";
+console.log(score, course);</pre><div class="warning">const يمنع إعادة إسناد المتغير، لكنه لا يجعل محتويات الكائن أو المصفوفة ثابتة تلقائيًا.</div>`,
+`<h2>أنواع البيانات</h2><p>من الأنواع الأساسية: String للنص، Number للأرقام، Boolean للقيم true و false، وundefined لقيمة لم تُحدد، وnull لغياب قيمة مقصود.</p><pre class="code">const name = "سيف"; // String
+const age = 16; // Number
+const isReady = true; // Boolean
+let result;
+const selected = null;
+console.log(typeof age);</pre><p>يمكن استخدام typeof لمعرفة نوع معظم القيم الأساسية.</p>`,
+`<h2>العمليات الحسابية</h2><p>تدعم JavaScript الجمع + والطرح - والضرب * والقسمة / وباقي القسمة % والأس ^ باستخدام **.</p><pre class="code">let a = 10;
+let b = 3;
+console.log(a + b); // 13
+console.log(a % b); // 1
+console.log(2 ** 3); // 8</pre><p>انتبه إلى أولوية العمليات، واستخدم الأقواس لتوضيح الترتيب.</p>`,
+`<h2>النصوص والقوالب النصية</h2><p>يمكن دمج النصوص بعلامة +، أو استخدام Template Literals بعلامة backtick وإدخال المتغير داخل ${'${}'}.</p><pre class="code">const user = "Mona";
+const points = 20;
+const message = \`Hello ${'${user}'}, score: ${'${points}'}\`;
+console.log(message);</pre><div class="tip">القوالب النصية مفيدة عندما تحتوي الرسالة على متغيرات أو أسطر متعددة.</div>`,
+`<h2>المقارنة والمساواة</h2><p>تُستخدم > و < و >= و <= للمقارنة. العامل === يقارن القيمة والنوع معًا، بينما == قد يحوّل النوع قبل المقارنة.</p><pre class="code">console.log(5 === "5"); // false
+console.log(5 == "5");  // true
+console.log(8 >= 8);     // true</pre><div class="warning">استخدم === غالبًا لتجنب التحويلات غير المتوقعة.</div>`,
+`<h2>الشروط if و else</h2><p>الشرط يسمح بتنفيذ جزء من الكود عند تحقق تعبير منطقي. يمكن إضافة else للحالة الأخرى، وelse if لاختبار أكثر من احتمال.</p><pre class="code">const mark = 82;
+if (mark >= 85) {
+  console.log("ممتاز");
+} else if (mark >= 50) {
+  console.log("ناجح");
+} else {
+  console.log("حاول مرة أخرى");
+}</pre>`,
+`<h2>switch والمعامل الشرطي</h2><p>switch مناسب عندما تقارن قيمة واحدة بعدة حالات. المعامل الشرطي ? : طريقة مختصرة لاختيار قيمة بين احتمالين.</p><pre class="code">const day = 2;
+switch (day) {
+  case 1: console.log("السبت"); break;
+  case 2: console.log("الأحد"); break;
+  default: console.log("يوم آخر");
+}
+const status = day === 2 ? "اليوم المحدد" : "يوم آخر";</pre><p>استخدم break لمنع الانتقال للحالة التالية دون قصد.</p>`,
+`<h2>حلقة for</h2><p>تكرر for مجموعة أوامر. تتكون عادة من بداية عداد، وشرط استمرار، وتحديث للعداد.</p><pre class="code">for (let i = 1; i <= 5; i++) {
+  console.log("الرقم", i);
+}</pre><p>تأكد أن التحديث يجعل الشرط يتوقف في النهاية حتى لا تدخل في حلقة لا نهائية.</p>`,
+`<h2>حلقة while</h2><p>تستمر while في تنفيذ الأوامر طالما الشرط صحيح. يجب تحديث المتغير داخل الحلقة إذا كان هو ما يتحكم في التوقف.</p><pre class="code">let count = 3;
+while (count > 0) {
+  console.log(count);
+  count--;
+}</pre><div class="warning">إذا لم يصبح الشرط false فقد تستمر الحلقة بلا نهاية.</div>`,
+`<h2>الدوال Functions</h2><p>الدالة مجموعة تعليمات لها اسم ويمكن استدعاؤها وقت الحاجة. تساعد على تنظيم الكود ومنع تكرار نفس الأوامر.</p><pre class="code">function greet() {
+  console.log("أهلًا بك!");
+}
+greet();</pre><p>تعريف الدالة لا يعني تشغيلها؛ يجب استدعاؤها باسمها مع الأقواس.</p>`,
+`<h2>Parameters و return</h2><p>المعاملات Parameters تستقبل قيمًا عند استدعاء الدالة، وreturn تعيد نتيجة إلى المكان الذي استدعى الدالة.</p><pre class="code">function add(a, b) {
+  return a + b;
+}
+const total = add(4, 6);
+console.log(total); // 10</pre><p>القيم 4 و6 تسمى Arguments عند الاستدعاء.</p>`,
+`<h2>النطاق Scope</h2><p>النطاق يحدد الأماكن التي يمكن الوصول منها إلى المتغير. المتغير داخل الدالة أو الكتلة قد يكون محليًا، أما المتغير خارجها فقد يكون عامًا بالنسبة للملف.</p><pre class="code">const siteName = "CodeMaster";
+function showName() {
+  const message = "مرحبًا";
+  console.log(siteName, message);
+}
+showName();</pre><p>let وconst لهما نطاق كتلي داخل الأقواس المعقوفة.</p>`,
+`<h2>المصفوفات Arrays</h2><p>المصفوفة تخزن مجموعة قيم بترتيب. يبدأ الفهرس Index من الصفر، ويمكن قراءة عنصر باستخدام رقمه.</p><pre class="code">const colors = ["red", "green", "blue"];
+console.log(colors[0]); // red
+console.log(colors.length); // 3</pre><p>length تعطي عدد العناصر، وآخر فهرس غالبًا يساوي length - 1.</p>`,
+`<h2>إضافة وحذف عناصر</h2><p>push يضيف في النهاية، وpop يحذف من النهاية. unshift يضيف في البداية، وshift يحذف من البداية.</p><pre class="code">const tasks = ["درس", "تدريب"];
+tasks.push("مراجعة");
+tasks.pop();
+tasks.unshift("بداية");
+console.log(tasks);</pre><p>هذه الدوال تغيّر المصفوفة الأصلية.</p>`,
+`<h2>التكرار على المصفوفات</h2><p>forEach ينفذ دالة لكل عنصر، وmap ينشئ مصفوفة جديدة من النتائج، وfilter ينشئ مصفوفة بالعناصر التي تحقق شرطًا.</p><pre class="code">const nums = [1, 2, 3, 4];
+nums.forEach(n => console.log(n));
+const doubled = nums.map(n => n * 2);
+const big = nums.filter(n => n > 2);</pre><div class="tip">استخدم map عندما تريد تحويل كل عنصر، وfilter عندما تريد اختيار بعض العناصر.</div>`,
+`<h2>الكائنات Objects</h2><p>الكائن يجمع بيانات مرتبطة في خصائص وقيم. نصل للخاصية بالنقطة أو الأقواس المربعة.</p><pre class="code">const student = {
+  name: "Ali",
+  level: 2,
+  active: true
+};
+console.log(student.name);
+console.log(student["level"]);</pre><p>يمكن أن تحتوي الكائنات على دوال تسمى Methods.</p>`,
+`<h2>النصوص والتواريخ</h2><p>النصوص لها خصائص ودوال مثل length وtoUpperCase وincludes وslice. كائن Date يمثل التاريخ والوقت.</p><pre class="code">const title = "JavaScript";
+console.log(title.length);
+console.log(title.toUpperCase());
+console.log(title.includes("Script"));
+const now = new Date();
+console.log(now.getFullYear());</pre>`,
+`<h2>ما هو DOM؟</h2><p>DOM اختصار Document Object Model، وهو تمثيل HTML كعناصر يمكن لـ JavaScript قراءتها وتعديلها. من خلاله نغيّر النصوص والخصائص ونضيف عناصر.</p><pre class="code">console.log(document.title);
+console.log(document.body);</pre><div class="tip">عندما تنقر زرًا في صفحة، يمكن للكود الوصول إلى العنصر وتغيير محتواه عبر DOM.</div>`,
+`<h2>اختيار عناصر الصفحة</h2><p>getElementById يختار عنصرًا بواسطة id. querySelector يختار أول عنصر يطابق محدد JavaScript، وquerySelectorAll يختار كل العناصر المطابقة.</p><pre class="code">const heading = document.getElementById("title");
+const firstCard = document.querySelector(".card");
+const allButtons = document.querySelectorAll("button");</pre><p>تأكد أن العنصر موجود قبل محاولة تعديل خصائصه.</p>`,
+`<h2>تغيير المحتوى والتنسيق</h2><p>textContent يغيّر النص كنص عادي. innerHTML يقرأ أو يضع HTML. style يغيّر تنسيقًا مباشرًا، وclassList يضيف أو يحذف كلاس.</p><pre class="code">const title = document.querySelector("h1");
+title.textContent = "عنوان جديد";
+title.classList.add("highlight");
+title.classList.remove("old");</pre><div class="warning">لا تستخدم innerHTML مع نصوص غير موثوقة؛ قد يؤدي ذلك إلى مخاطر أمنية.</div>`,
+`<h2>الأحداث Events</h2><p>الحدث هو شيء يحدث في الصفحة مثل click أو input أو submit. نستخدم addEventListener لربط الحدث بدالة تنفذ عند حدوثه.</p><pre class="code">const button = document.querySelector("button");
+button.addEventListener("click", () => {
+  console.log("تم الضغط!");
+});</pre><p>بهذا نفصل سلوك التفاعل عن HTML.</p>`,
+`<h2>النماذج والتحقق</h2><p>عند إرسال نموذج نقرأ قيمة الحقول ونتأكد أنها مناسبة. preventDefault يمنع الإرسال الافتراضي إذا كنا سنعالج البيانات داخل الصفحة.</p><pre class="code">form.addEventListener("submit", event => {
+  event.preventDefault();
+  const value = input.value.trim();
+  if (value === "") {
+    message.textContent = "اكتب اسمك أولًا";
+  }
+});</pre><p>تحقق من المدخلات في الواجهة لتحسين الاستخدام، ولا تعتبر تحقق المتصفح بديلًا عن التحقق الآمن على الخادم في المشاريع الحقيقية.</p>`,
+`<h2>Local Storage</h2><p>يوفر localStorage حفظ قيم نصية في متصفح المستخدم حتى بعد إغلاق الصفحة. نستخدم setItem للحفظ وgetItem للقراءة وremoveItem للحذف.</p><pre class="code">localStorage.setItem("theme", "dark");
+const theme = localStorage.getItem("theme");
+console.log(theme);</pre><div class="warning">لا تخزن كلمات مرور أو بيانات حساسة في Local Storage.</div>`,
+`<h2>JSON</h2><p>JSON صيغة نصية شائعة لتبادل البيانات. JSON.stringify يحول كائنًا إلى نص، وJSON.parse يحول النص الصحيح إلى قيمة JavaScript.</p><pre class="code">const user = { name: "Mona", points: 12 };
+const saved = JSON.stringify(user);
+const restored = JSON.parse(saved);
+console.log(restored.name);</pre><p>يمكن حفظ النص الناتج في localStorage ثم استعادته لاحقًا.</p>`,
+`<h2>التعامل مع الأخطاء</h2><p>try يحتوي كودًا قد ينتج عنه خطأ، وcatch يستقبل الخطأ إذا حدث. finally ينفذ سواء حدث خطأ أم لا.</p><pre class="code">try {
+  const data = JSON.parse("not json");
+} catch (error) {
+  console.log("حدث خطأ في قراءة البيانات");
+} finally {
+  console.log("انتهت المحاولة");
+}</pre><p>اقرأ رسالة الخطأ وحدد السطر والسبب بدل إخفاء كل الأخطاء.</p>`,
+`<h2>المؤقتات</h2><p>setTimeout ينفذ دالة مرة واحدة بعد مدة بالمللي ثانية. setInterval يكرر تنفيذها كل مدة، وclearInterval يوقف التكرار.</p><pre class="code">setTimeout(() => {
+  console.log("بعد ثانية");
+}, 1000);
+
+const timer = setInterval(() => {
+  console.log("تحديث");
+}, 2000);
+// clearInterval(timer);</pre><p>1000 مللي ثانية تساوي ثانية واحدة.</p>`,
+`<h2>المشروع النهائي: قائمة مهام</h2><p>سننشئ قائمة مهام تسمح بإضافة مهمة وعرضها وحفظها محليًا. اجمع بين DOM والأحداث والمصفوفات والكائنات وJSON وLocal Storage.</p><pre class="code">const tasks = [];
+function addTask(text) {
+  tasks.push({ text, done: false });
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+addTask("مراجعة JavaScript");</pre><div class="tip">اختبر إدخال نص فارغ، وإضافة عدة مهام، وإعادة تحميل الصفحة للتأكد من فهمك للتخزين.</div>`
+];
+const checkQs=[
+[["JavaScript تضيف غالبًا؟",["التفاعل والسلوك","هيكل الصفحة فقط","ألوان JavaScript"],0],["الأمر الذي يطبع في وحدة التحكم؟",["console.log()","printPage()","showHTML()"],0]],
+[["امتداد ملف JavaScript؟",[".js",".js",".jpg"],0],["خاصية defer تفيد في؟",["تأجيل التنفيذ حتى قراءة HTML","تغيير لون الصفحة","حذف الملف"],0]],
+[["تعليق السطر الواحد يبدأ بـ؟",["//","<!--","**"],0],["هل ينفذ التعليق؟",["لا","نعم دائمًا","فقط على الهاتف"],0]],
+[["نستخدم let عندما؟",["قد تتغير القيمة","لن تتغير أبدًا","نريد صورة"],0],["أي كلمة تمنع إعادة الإسناد؟",["const","change","varname"],0]],
+[["نوع true هو؟",["Boolean","String","Number"],0],["typeof يفيد في؟",["معرفة نوع القيمة","حذف المتغير","جمع الأرقام"],0]],
+[["باقي القسمة رمزه؟",["%","/","**"],0],["الأس في JavaScript؟",["**","^^","%%"],0]],
+[["القوالب النصية تستخدم؟",["Backticks ` `","علامة #","أقواس مربعة فقط"],0],["إدخال متغير داخل template literal؟",["${name}","#name","&name"],0]],
+[["المقارنة الصارمة؟",["===","=","== فقط"],0],["5 === '5' نتيجتها؟",["false","true","5"],0]],
+[["تنفيذ كود عند تحقق شرط؟",["if","for","const"],0],["الحالة البديلة؟",["else","return","push"],0]],
+[["switch تحتاج غالبًا لإيقاف الحالة؟",["break","push","style"],0],["المعامل الشرطي؟",["? :","=> فقط","::"],0]],
+[["حلقة for تتكون غالبًا من؟",["بداية وشرط وتحديث","لون وحجم","اسم وصورة"],0],["عداد الحلقة الشائع؟",["i","href","src"],0]],
+[["while تستمر طالما؟",["الشرط صحيح","الصفحة زرقاء","المتصفح مغلق"],0],["لتجنب حلقة لا نهائية يجب؟",["تحديث ما يغير الشرط","حذف الأقواس","إضافة صورة"],0]],
+[["تعريف الدالة يبدأ غالبًا بـ؟",["function","style","select"],0],["تشغيل الدالة يتم عبر؟",["استدعائها","كتابة تعليق","تغيير لونها"],0]],
+[["return تستخدم لـ؟",["إرجاع نتيجة","إضافة عنصر HTML","إيقاف المتصفح"],0],["القيم المرسلة عند الاستدعاء؟",["Arguments","Selectors","Styles"],0]],
+[["Scope يعني؟",["نطاق الوصول للمتغير","لون النص","سرعة الإنترنت"],0],["let داخل كتلة له نطاق؟",["كتلي","عام دائمًا","لا نطاق"],0]],
+[["أول فهرس في المصفوفة؟",["0","1","-1"],0],["عدد العناصر؟",["length","sizeText","count() فقط"],0]],
+[["push تضيف في؟",["نهاية المصفوفة","بداية النص","وسط الصفحة"],0],["pop تحذف من؟",["نهاية المصفوفة","بداية المصفوفة","كل العناصر"],0]],
+[["map تنشئ غالبًا؟",["مصفوفة جديدة من النتائج","عنصر HTML تلقائيًا","ملف JavaScript"],0],["filter تختار؟",["العناصر التي تحقق شرطًا","كل العناصر دون شرط","لونًا"],0]],
+[["الكائن يخزن؟",["خصائص وقيم","صور فقط","تعليمات JavaScript فقط"],0],["الوصول لخاصية بالنقطة؟",["student.name","student->name","student/name"],0]],
+[["طول النص؟",["length","width","size()"],0],["إنشاء تاريخ حالي؟",["new Date()","Date.nowText()","new Clock()"],0]],
+[["DOM يمثل؟",["عناصر صفحة HTML","ملفات الصور فقط","شبكة الإنترنت"],0],["DOM يسمح بتعديل؟",["عناصر الصفحة","نظام تشغيل الهاتف","ملفات الجهاز كلها"],0]],
+[["اختيار عنصر بالـ id؟",["getElementById","getClassByStyle","queryHTMLId"],0],["querySelector يعيد؟",["أول عنصر مطابق","كل العناصر دائمًا","ملفًا خارجيًا"],0]],
+[["تغيير نص عادي؟",["textContent","font-size","href"],0],["إضافة كلاس؟",["classList.add()","style.push()","html.addClassName()"],0]],
+[["ربط حدث بالنقر؟",["addEventListener('click')","clickStyle()","onJavaScript()"],0],["الحدث مثال على؟",["تفاعل يحدث في الصفحة","نوع بيانات","وحدة قياس"],0]],
+[["منع الإرسال الافتراضي؟",["preventDefault()","stopHTML()","noSubmitJavaScript()"],0],["قراءة قيمة input؟",["input.value","input.textSize","input.href"],0]],
+[["حفظ قيمة محليًا؟",["localStorage.setItem()","localStorage.writeFile()","saveJavaScript()"],0],["هل نخزن كلمة مرور في Local Storage؟",["لا","نعم دائمًا","فقط كنص"],0]],
+[["تحويل كائن إلى نص JSON؟",["JSON.stringify()","JSON.parse()","JSON.text()"],0],["قراءة نص JSON؟",["JSON.parse()","JSON.stringify()","JSON.readHTML()"],0]],
+[["كتلة التقاط الأخطاء؟",["catch","style","switch"],0],["try تستخدم مع؟",["كود قد ينتج عنه خطأ","الألوان فقط","روابط الصور فقط"],0]],
+[["setTimeout تنفذ؟",["مرة بعد مدة","كل ثانية دائمًا","قبل تحميل الصفحة دائمًا"],0],["1000 مللي ثانية تساوي؟",["ثانية","دقيقة","ساعة"],0]],
+[["المشروع يجمع بين؟",["DOM والأحداث والتخزين والمصفوفات","HTML فقط","ألوان JavaScript فقط"],0],["تخزين المصفوفة في Local Storage يحتاج غالبًا؟",["JSON.stringify()","classList()","querySelector()"],0]]
+];
+const examBank=[
+[["JavaScript تضيف؟",["التفاعل","التنسيق فقط","هيكل HTML"],0],["HTML مسؤولة عن؟",["بنية المحتوى","الحركة البرمجية","تخزين البيانات"],0],["JavaScript مسؤولة عن؟",["التنسيق","الشروط","الحلقات"],0],["أمر وحدة التحكم؟",["console.log()","console.printPage()","log.html()"],0],["امتداد JS؟",[".js",".js",".txt"],0],["defer يساعد على؟",["تنفيذ بعد قراءة HTML","حذف الأكواد","ضغط الصور"],0],["تعليق سطر؟",["//","##","**"],0],["let تسمح بـ؟",["إعادة الإسناد","منع التغيير","إنشاء وسم"],0],["const تمنع؟",["إعادة الإسناد","قراءة القيمة","طباعة النص"],0],["قيمة Boolean؟",["true","hello","25px"],0]],
+[["باقي القسمة؟",["%","/","+"],0],["الأس؟",["**","//","%%"],0],["Template Literal تستخدم؟",["Backticks","هاشتاج","قوس مربع"],0],["المقارنة الصارمة؟",["===","=","=="],0],["5 === '5'؟",["false","true","undefined"],0],["شرط؟",["if","let","map"],0],["الحالة البديلة؟",["else","push","const"],0],["switch تحتاج غالبًا؟",["break","padding","return HTML"],0],["for تستخدم في؟",["التكرار","التنسيق","التخزين"],0],["while تعتمد على؟",["شرط يستمر صحيحًا","لون الصفحة","عدد الصور"],0]],
+[["الدالة تبدأ غالبًا؟",["function","style","body"],0],["تشغيل الدالة؟",["استدعاؤها","تعليقها","تغيير اسمها"],0],["return تعني؟",["إرجاع نتيجة","تغيير اللون","إضافة صورة"],0],["Parameters تستقبل؟",["قيمًا للدالة","ألوانًا","روابط فقط"],0],["Scope يعني؟",["نطاق المتغير","نوع الخط","عرض الصفحة"],0],["المصفوفة تبدأ فهرستها؟",["0","1","2"],0],["عدد عناصر Array؟",["length","height","fontSize"],0],["push تضيف؟",["في النهاية","في البداية","تحذف الكل"],0],["map تنتج؟",["مصفوفة جديدة","صفحة جديدة","ملف JavaScript"],0],["filter تقوم بـ؟",["اختيار عناصر بشرط","تدوير العناصر","حذف المتصفح"],0]],
+[["Object يتكون من؟",["خصائص وقيم","ألوان فقط","حلقات فقط"],0],["قراءة خاصية؟",["obj.name","obj->name","obj/name"],0],["toUpperCase؟",["تحويل لحروف كبيرة","حذف النص","إضافة رقم"],0],["new Date()؟",["إنشاء تاريخ","إنشاء مصفوفة","إنشاء حدث"],0],["DOM يمثل؟",["صفحة HTML كعناصر","ملف JavaScript","صورة فقط"],0],["getElementById يختار؟",["عنصرًا بالمعرف","كل الصور","كل الروابط"],0],["querySelector يعيد؟",["أول تطابق","كل التطابقات","قيمة رقمية"],0],["textContent يغير؟",["النص","لون الخلفية مباشرة","مسار الملف"],0],["classList.add؟",["إضافة كلاس","حذف عنصر من مصفوفة","إرسال نموذج"],0],["innerHTML يتعامل مع؟",["محتوى HTML","تاريخ الجهاز","التخزين فقط"],0]],
+[["حدث النقر؟",["click","hoverJavaScript","pressHTML"],0],["ربط الحدث؟",["addEventListener","addStyle","eventHTML"],0],["منع الإرسال الافتراضي؟",["preventDefault","stopStyle","cancelJavaScript"],0],["قيمة حقل الإدخال؟",["value","textColor","src"],0],["Local Storage يحفظ؟",["قيمًا نصية بالمتصفح","ملفات النظام","كودًا على الخادم"],0],["حفظ قيمة؟",["setItem","getItem","removeItem"],0],["تحويل كائن إلى JSON نصي؟",["stringify","parse","querySelector"],0],["التعامل مع الخطأ؟",["try/catch","if/js","for/html"],0],["setInterval؟",["تكرار بعد مدة ثابتة","مرة واحدة فقط","تغيير الخط"],0],["clearInterval؟",["إيقاف التكرار","بدء حلقة for","حفظ النص"],0]]
+];
+let lang='ar',done=JSON.parse(localStorage.getItem('cmjs_done')||'[]'),examDone=JSON.parse(localStorage.getItem('cmjs_exam')||'[]'),current=0;
+const $=s=>document.querySelector(s);
+function save(){localStorage.setItem('cmjs_done',JSON.stringify(done));localStorage.setItem('cmjs_exam',JSON.stringify(examDone))}
+function toast(t){let x=$('#toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1800)}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('#'+id).classList.add('active');window.scrollTo(0,0)}
+function showHome(){render();showView('home')}
+function render(){let n=done.length;$('#progressText').textContent=n+' / 30';$('#progressFill').style.width=n/30*100+'%';$('#resumeBtn').onclick=()=>{let next=0;while(next<30&&done.includes(next))next++;if(next>0&&next%5===0&&!examDone.includes(next/5-1)){openQuiz(next/5-1);return}if(next===30){if(!examDone.includes(5)){openQuiz(5);return}toast('أكملت كورس JavaScript بنجاح!');return}openLesson(next)};let list=$('#lessonList');list.innerHTML='';for(let i=0;i<30;i++){let group=Math.floor(i/5),gate=group===0||examDone.includes(group-1),unlocked=i===0||(done.includes(i-1)&&gate),isdone=done.includes(i),l=lessons[i],d=document.createElement('div');d.className='lesson '+(isdone?'completed':unlocked?'available':'locked');d.innerHTML=`<div class="lessoninfo"><div class="num">${isdone?'✓':unlocked?i+1:'🔒'}</div><div><h3>${l[0]}</h3><p>${l[1]}</p></div></div><button class="start" ${unlocked?'':'disabled'}>${isdone?'راجع':'ابدأ'}</button>`;d.querySelector('button').onclick=()=>openLesson(i);list.appendChild(d);if(i%5===4){let g=group,unlock=done.filter(x=>Math.floor(x/5)===g).length===5&&(g===0||examDone.includes(g-1)),pass=examDone.includes(g),ex=document.createElement('div');ex.className='examrow';ex.innerHTML=`<div><b>اختبار المجموعة ${g+1}</b><div class="small">10 أسئلة • النجاح من 8/10</div>${pass?'<div style="color:var(--green)">✓ اجتاز</div>':''}</div><button ${unlock&&!pass?'':'disabled'}>${pass?'تم اجتيازه':'ابدأ الاختبار'}</button>`;ex.querySelector('button').onclick=()=>openQuiz(g);list.appendChild(ex)}}$('#examList').innerHTML=''}
+function openLesson(i){let g=Math.floor(i/5);if((i>0&&!done.includes(i-1))||(g>0&&!examDone.includes(g-1))){toast('أكمل الدروس والاختبار السابق أولًا');return}current=i;$('#lessonContent').innerHTML=`<div class="tag">الدرس ${i+1} / 30</div><h1>${lessons[i][0]}</h1><p class="small">${lessons[i][1]}</p>${content[i]}<h2>جرّب بنفسك</h2><p>عدّل HTML وJavaScript في المحرر وشاهد النتيجة مباشرة.</p><div class="editor"><textarea id="editorCode" spellcheck="false">&lt;h2 id="title"&gt;مرحبًا بك في JavaScript&lt;/h2&gt;
+&lt;button id="changeBtn"&gt;اضغط هنا&lt;/button&gt;
+&lt;p id="message"&gt;ستظهر النتيجة هنا&lt;/p&gt;
+&lt;script&gt;
+const button = document.getElementById("changeBtn");
+button.addEventListener("click", () =&gt; {
+  document.getElementById("message").textContent = "أحسنت! الكود يعمل 🎉";
+});
+&lt;/script&gt;</textarea><button onclick="runCode()">عرض النتيجة</button><iframe class="preview" id="preview" title="معاينة JavaScript" sandbox="allow-scripts"></iframe></div><h2>تحقق من فهمك</h2><p>أجب عن السؤالين بشكل صحيح لإكمال الدرس.</p><div id="lessonQuestions"></div><button class="submitlesson" id="lessonSubmit">تحقق من الإجابات</button><div id="lessonFeedback"></div>`;showView('lessonPage');checkQs[i].forEach((q,j)=>$('#lessonQuestions').innerHTML+=`<div class="question"><h3>${j+1}. ${q[0]}</h3>${q[1].map((o,k)=>`<label class="option"><input type="radio" name="lq${j}" value="${k}">${o}</label>`).join('')}</div>`);$('#lessonSubmit').onclick=()=>checkLesson(i);runCode()}
+function runCode(){let t=$('#editorCode');if(t&&$('#preview'))$('#preview').srcdoc=t.value}
+function checkLesson(i){let correct=0;checkQs[i].forEach((q,j)=>{let v=document.querySelector(`input[name="lq${j}"]:checked`);if(v&&+v.value===q[2])correct++});let f=$('#lessonFeedback');if(correct===2){if(!done.includes(i)){done.push(i);done.sort((a,b)=>a-b);save()}f.innerHTML='<div class="feedback correct">ممتاز! إجابتان صحيحتان. تم إكمال الدرس.</div><button class="submitlesson" onclick="showHome()">العودة للمسار</button>';$('#lessonSubmit').disabled=true}else f.innerHTML='<div class="feedback incorrect">إجابتك '+correct+' من 2. راجع الدرس وحاول مرة أخرى.</div>'}
+function openQuiz(g){let unlock=done.filter(x=>Math.floor(x/5)===g).length===5&&(g===0||examDone.includes(g-1));if(!unlock){toast('أكمل الدروس والاختبار السابق أولًا');return}let qs=examBank[g];$('#quizContent').innerHTML=`<div class="tag">اختبار المجموعة ${g+1} من 6</div><h1>اختبار JavaScript</h1><p class="small">10 أسئلة • النجاح من 8 إجابات صحيحة • يمكنك إعادة الاختبار مباشرة عند عدم النجاح</p><div id="examQuestions"></div><button class="submitquiz" id="examSubmit">تسليم الاختبار</button><div id="examFeedback"></div>`;qs.forEach((q,i)=>$('#examQuestions').innerHTML+=`<div class="question"><h3>${i+1}. ${q[0]}</h3>${q[1].map((o,k)=>`<label class="option"><input type="radio" name="eq${i}" value="${k}">${o}</label>`).join('')}</div>`);$('#examSubmit').onclick=()=>submitExam(qs,g);showView('quizPage')}
+function submitExam(qs,g){let score=0,review='';qs.forEach((q,i)=>{let v=document.querySelector(`input[name="eq${i}"]:checked`),val=v?+v.value:-1,ok=val===q[2];if(ok)score++;review+=`<div class="review ${ok?'good':'bad'}"><b>${i+1}. ${q[0]}</b><p>إجابتك: ${val<0?'لم تجب':q[1][val]}</p><p>الإجابة الصحيحة: ${q[1][q[2]]}</p><p>${ok?'✓ صحيح':'✗ خطأ'}</p></div>`});let pass=score>=8;if(pass&&!examDone.includes(g)){examDone.push(g);save()}$('#examFeedback').innerHTML=`<div class="feedback ${pass?'correct':'incorrect'}"><b>نتيجتك: ${score}/10</b><p>${pass?'ممتاز! اجتزت الاختبار وفتحنا لك المجموعة التالية.':'لم تصل إلى 8 إجابات صحيحة. راجع التصحيح ثم أعد الاختبار مباشرة.'}</p></div><h2>مراجعة الإجابات</h2>${review}${pass?'<button class="submitquiz" onclick="showHome()">العودة للمسار</button>':'<button class="submitquiz" onclick="openQuiz('+g+')">إعادة الاختبار</button>'}`;$('#examSubmit').disabled=true}
+$('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#langBtn').textContent=lang==='ar'?'EN':'AR';document.querySelectorAll('[data-ar]').forEach(e=>e.textContent=e.dataset[lang]);render()};render();
+</script></body></html>

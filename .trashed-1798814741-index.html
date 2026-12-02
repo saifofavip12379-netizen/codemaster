@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>CodeMaster | كود ماستر</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#080b12;
+    --bg2:#0c111b;
+    --card:#111824;
+    --card2:#151e2b;
+    --text:#f4f7fc;
+    --muted:#8b9bb1;
+    --blue:#57a6ff;
+    --cyan:#42e5d4;
+    --purple:#8b5cf6;
+    --border:rgba(255,255,255,.09);
+    --glow:rgba(87,166,255,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Cairo',sans-serif;
+    overflow-x:hidden;
+}
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    background:
+    radial-gradient(circle at 15% 15%,rgba(87,166,255,.10),transparent 30%),
+    radial-gradient(circle at 85% 50%,rgba(66,229,212,.07),transparent 35%),
+    radial-gradient(circle at 50% 100%,rgba(139,92,246,.06),transparent 35%);
+}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+.container{width:min(1200px,92%);margin:auto}
+.section{padding:85px 0}
+.section-header{
+    text-align:center;
+    max-width:750px;
+    margin:0 auto 50px;
+}
+.section-tag{
+    color:var(--cyan);
+    font-size:13px;
+    font-weight:800;
+    margin-bottom:12px;
+}
+.section-title{
+    font-size:clamp(27px,4vw,43px);
+    font-weight:900;
+    margin-bottom:15px;
+}
+.section-description{
+    color:var(--muted);
+    line-height:2;
+    font-size:14px;
+}
+.gradient-text{
+    background:linear-gradient(90deg,var(--blue),var(--cyan));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+.primary-btn{
+    border:0;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    color:#07111b;
+    font-weight:900;
+    padding:15px 25px;
+    border-radius:14px;
+    transition:.3s;
+}
+.primary-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 35px rgba(87,166,255,.25);
+}
+.secondary-btn{
+    border:1px solid var(--border);
+    background:#111824;
+    color:white;
+    padding:15px 25px;
+    border-radius:14px;
+    font-weight:800;
+    transition:.3s;
+}
+.secondary-btn:hover{
+    border-color:var(--blue);
+    transform:translateY(-3px);
+}
+
+/* NAVBAR */
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(20px);
+    background:rgba(8,11,18,.88);
+    border-bottom:1px solid var(--border);
+}
+.nav-inner{
+    min-height:80px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+.logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo-icon{
+    width:48px;height:48px;border-radius:15px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    color:#07111b;font-size:23px;font-weight:900;
+    box-shadow:0 0 25px rgba(87,166,255,.25);
+}
+.logo-text h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:23px;letter-spacing:-1px;
+}
+.logo-text span{font-size:11px;color:var(--muted)}
+.menu-links{
+    display:flex;align-items:center;gap:20px;
+    color:var(--muted);font-size:13px;
+}
+.menu-links a{transition:.3s}
+.menu-links a:hover{color:var(--cyan)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.search-box{
+    display:flex;align-items:center;
+    background:#101723;border:1px solid var(--border);
+    border-radius:14px;overflow:hidden;width:235px;
+    transition:.3s;
+}
+.search-box:focus-within{
+    border-color:var(--blue);
+    box-shadow:0 0 20px var(--glow);
+}
+.search-box input{
+    width:100%;min-width:0;background:transparent;
+    border:0;outline:0;color:white;padding:12px;
+    font-size:13px;
+}
+.search-box button{
+    border:0;padding:11px 14px;
+    color:#07111b;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    font-weight:800;
+}
+.lang-btn,.menu-toggle{
+    background:#111824;border:1px solid var(--border);
+    color:white;border-radius:12px;padding:11px 14px;
+    font-weight:700;transition:.3s;
+}
+.lang-btn:hover,.menu-toggle:hover{border-color:var(--cyan)}
+.menu-toggle{display:none;font-size:20px}
+.mobile-menu{
+    display:none;
+    padding:12px 4% 18px;
+    border-top:1px solid var(--border);
+    background:#0b111b;
+}
+.mobile-menu a{
+    display:block;padding:12px 10px;
+    color:var(--muted);border-bottom:1px solid var(--border);
+}
+.mobile-menu a:hover{color:var(--cyan)}
+.mobile-menu.show{display:block}
+
+/* HERO */
+.hero{
+    position:relative;
+    padding:100px 0 75px;
+    min-height:620px;
+    display:flex;align-items:center;
+}
+.hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;
+    filter:blur(65px);pointer-events:none;z-index:-1;
+}
+.hero::before{
+    width:260px;height:260px;top:50px;right:-100px;
+    background:rgba(87,166,255,.10);
+}
+.hero::after{
+    width:220px;height:220px;bottom:0;left:5%;
+    background:rgba(66,229,212,.08);
+}
+.hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;
+    align-items:center;gap:55px;
+}
+.hero-content{animation:fadeUp .8s ease}
+.hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(66,229,212,.25);
+    background:rgba(66,229,212,.07);
+    color:var(--cyan);border-radius:50px;
+    padding:9px 16px;font-size:12px;margin-bottom:25px;
+}
+.hero-title{
+    font-size:clamp(35px,5vw,67px);
+    font-weight:900;line-height:1.45;margin-bottom:20px;
+}
+.hero-description{
+    color:var(--muted);line-height:2.1;
+    font-size:16px;max-width:560px;margin-bottom:30px;
+}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:15px}
+.hero-note{
+    display:flex;align-items:center;gap:9px;
+    margin-top:25px;color:var(--muted);font-size:12px;
+}
+.hero-note span{color:var(--cyan)}
+.hero-visual{position:relative;animation:fadeUp 1s ease}
+.code-window{
+    border:1px solid rgba(87,166,255,.2);
+    background:rgba(14,20,30,.96);
+    border-radius:24px;overflow:hidden;
+    box-shadow:0 30px 100px rgba(0,0,0,.4);
+    transform:rotate(-2deg);transition:.5s;
+}
+.code-window:hover{transform:rotate(0) translateY(-5px)}
+.window-header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:17px 20px;background:#131b28;
+    border-bottom:1px solid var(--border);
+}
+.window-dots{display:flex;gap:7px}
+.window-dots span{width:10px;height:10px;border-radius:50%;background:#ff5f57}
+.window-dots span:nth-child(2){background:#ffbd2e}
+.window-dots span:nth-child(3){background:#28c840}
+.window-label{font-family:'Space Grotesk',sans-serif;color:var(--muted);font-size:12px}
+.code-content{
+    padding:30px 25px;font-family:'Space Grotesk',monospace;
+    font-size:14px;line-height:2.2;direction:ltr;
+    text-align:left;overflow-x:auto;
+}
+.code-content .purple{color:#c792ea}
+.code-content .blue{color:#82aaff}
+.code-content .green{color:#c3e88d}
+.code-content .orange{color:#f78c6c}
+.code-content .comment{color:#697b91}
+.code-content .white{color:#e8edf5}
+.code-footer{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:15px 20px;border-top:1px solid var(--border);
+    color:var(--muted);font-size:12px;
+}
+.code-status{color:var(--cyan)}
+.floating-badge{
+    position:absolute;background:#121c29;
+    border:1px solid rgba(66,229,212,.2);
+    border-radius:15px;padding:13px 18px;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+    font-size:12px;animation:float 4s ease-in-out infinite;
+}
+.floating-badge strong{color:var(--cyan)}
+.badge-top{top:-25px;left:-25px}
+.badge-bottom{bottom:-25px;right:-25px;animation-delay:1s}
+
+/* STATS */
+.stats{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:20px;padding:25px 0 80px;
+}
+.stat-card{
+    border:1px solid var(--border);
+    background:linear-gradient(145deg,#111824,#0d131e);
+    padding:25px;border-radius:20px;text-align:center;
+    transition:.3s;
+}
+.stat-card:hover{transform:translateY(-5px);border-color:rgba(87,166,255,.3)}
+.stat-number{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:30px;font-weight:800;color:var(--cyan);margin-bottom:5px;
+}
+.stat-text{color:var(--muted);font-size:13px}
+/* PRICING */
+.pricing-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);
+    gap:25px;max-width:900px;margin:auto;
+}
+.price-card{
+    background:linear-gradient(145deg,#121a27,#0c121c);
+    border:1px solid var(--border);border-radius:25px;
+    padding:35px;position:relative;overflow:hidden;transition:.4s;
+}
+.price-card:hover{transform:translateY(-8px);border-color:rgba(87,166,255,.4)}
+.price-card.pro{
+    border-color:rgba(66,229,212,.3);
+    background:linear-gradient(145deg,#12202a,#0d141e);
+}
+.price-card.pro::before{
+    content:"";position:absolute;width:250px;height:250px;
+    border-radius:50%;background:rgba(66,229,212,.08);
+    top:-100px;left:-100px;filter:blur(50px);
+}
+.price-top{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:25px;position:relative;
+}
+.price-name{font-size:24px;font-weight:900}
+.price-label{
+    background:rgba(87,166,255,.1);color:var(--blue);
+    padding:7px 12px;border-radius:30px;font-size:12px;
+}
+.pro .price-label{color:var(--cyan);background:rgba(66,229,212,.1)}
+.price-value{
+    font-size:40px;font-family:'Space Grotesk',sans-serif;
+    font-weight:800;margin-bottom:5px;position:relative;
+}
+.price-value span{font-size:15px;color:var(--muted);font-family:'Cairo',sans-serif}
+.price-description{
+    color:var(--muted);font-size:13px;line-height:2;
+    margin-bottom:25px;position:relative;
+}
+.price-features{
+    list-style:none;display:flex;flex-direction:column;
+    gap:15px;margin-bottom:30px;position:relative;
+}
+.price-features li{display:flex;align-items:center;gap:10px;color:#d5deeb;font-size:14px}
+.check-icon{color:var(--cyan);font-size:17px}
+.price-button{
+    width:100%;padding:15px;border-radius:14px;
+    font-weight:900;border:1px solid var(--border);
+    background:#172130;color:white;transition:.3s;
+}
+.price-button:hover{border-color:var(--blue)}
+.price-button.pro-button{
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    color:#06111b;border:0;
+}
+
+/* LANGUAGES */
+.languages-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.language-card{
+    position:relative;overflow:hidden;
+    border:1px solid var(--border);border-radius:22px;
+    padding:28px;background:linear-gradient(145deg,#121a27,#0c121c);
+    transition:.4s;min-height:245px;
+}
+.language-card:hover{
+    transform:translateY(-7px);
+    border-color:rgba(87,166,255,.4);
+    box-shadow:0 15px 50px rgba(0,0,0,.2);
+}
+.language-card::after{
+    content:"";position:absolute;width:180px;height:180px;
+    background:var(--card-glow,rgba(87,166,255,.08));
+    border-radius:50%;filter:blur(55px);top:-70px;left:-60px;
+}
+.language-card .lang-icon{
+    width:65px;height:65px;object-fit:contain;
+    margin-bottom:20px;position:relative;z-index:1;
+    transition:.4s;
+}
+.language-card:hover .lang-icon{transform:scale(1.1) rotate(-5deg)}
+.language-card h3{
+    font-family:'Space Grotesk','Cairo',sans-serif;
+    font-size:23px;margin-bottom:10px;position:relative;z-index:1;
+}
+.language-card p{
+    color:var(--muted);line-height:2;font-size:13px;
+    position:relative;z-index:1;
+}
+.language-card .lang-number{
+    position:absolute;left:20px;bottom:15px;
+    font-family:'Space Grotesk',sans-serif;font-size:35px;
+    font-weight:800;opacity:.06;
+}
+.language-level{
+    display:inline-block;margin-top:15px;
+    border:1px solid rgba(66,229,212,.2);
+    color:var(--cyan);background:rgba(66,229,212,.06);
+    border-radius:30px;padding:5px 11px;font-size:11px;
+    position:relative;z-index:1;
+}
+.no-results{
+    display:none;text-align:center;padding:35px;
+    color:var(--muted);border:1px dashed var(--border);
+    border-radius:18px;margin-top:20px;
+}
+
+/* LEARNING JOURNEY */
+.journey-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:18px;position:relative;
+}
+.journey-card{
+    background:linear-gradient(145deg,#121a27,#0c121c);
+    border:1px solid var(--border);border-radius:20px;
+    padding:25px 20px;position:relative;transition:.3s;
+}
+.journey-card:hover{
+    transform:translateY(-7px);border-color:rgba(66,229,212,.35);
+}
+.journey-number{
+    width:43px;height:43px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    color:#07111b;font-weight:900;margin-bottom:20px;
+    font-family:'Space Grotesk',sans-serif;
+}
+.journey-card h3{font-size:17px;margin-bottom:10px}
+.journey-card p{color:var(--muted);font-size:12px;line-height:2}
+.journey-time{display:block;color:var(--cyan);font-size:11px;margin-top:15px}
+.journey-note{
+    margin-top:25px;padding:18px 22px;
+    border:1px solid rgba(87,166,255,.2);
+    background:rgba(87,166,255,.06);
+    border-radius:15px;color:var(--muted);
+    font-size:13px;line-height:2;
+}
+.journey-note strong{color:var(--blue)}
+
+/* EDITOR */
+.editor-section{
+    background:linear-gradient(180deg,transparent,rgba(16,28,43,.5),transparent);
+}
+.editor-shell{
+    border:1px solid rgba(87,166,255,.2);
+    background:#0d141f;border-radius:24px;overflow:hidden;
+    box-shadow:0 25px 80px rgba(0,0,0,.25);
+}
+.editor-topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:15px;padding:16px 20px;background:#141e2c;
+    border-bottom:1px solid var(--border);flex-wrap:wrap;
+}
+.editor-title{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.editor-title span{color:var(--cyan)}
+.editor-actions{display:flex;gap:9px;flex-wrap:wrap}
+.editor-actions button{
+    border:1px solid var(--border);background:#1b293a;
+    color:white;border-radius:10px;padding:9px 15px;font-size:12px;
+}
+.editor-actions .run-button{
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    color:#07111b;border:0;font-weight:900;
+}
+.editor-workspace{
+    display:grid;grid-template-columns:1fr 1fr;min-height:330px;
+}
+.editor-input-area{padding:18px;min-width:0}
+.editor-label{
+    color:var(--muted);font-size:12px;margin-bottom:10px;
+    display:flex;justify-content:space-between;
+}
+.editor-textarea{
+    width:100%;height:280px;resize:vertical;
+    border:1px solid var(--border);border-radius:13px;
+    background:#080d15;color:#dce8f7;padding:15px;
+    outline:none;direction:ltr;text-align:left;
+    font:13px/1.8 'Space Grotesk',monospace;
+    tab-size:2;
+}
+.editor-textarea:focus{border-color:var(--blue)}
+.editor-preview-area{
+    padding:18px;border-right:1px solid var(--border);
+    min-width:0;
+}
+.editor-preview{
+    width:100%;height:280px;border:0;border-radius:13px;
+    background:white;
+}
+.editor-hint{
+    padding:15px 20px;border-top:1px solid var(--border);
+    color:var(--muted);font-size:12px;line-height:2;
+}
+.editor-hint strong{color:var(--cyan)}
+</style><style>
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why-card{
+    background:#111824;border:1px solid var(--border);
+    border-radius:20px;padding:30px;transition:.3s;
+}
+.why-card:hover{border-color:rgba(66,229,212,.25);transform:translateY(-5px)}
+.why-icon{
+    width:55px;height:55px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(87,166,255,.1);font-size:25px;margin-bottom:20px;
+}
+.why-card h3{font-size:18px;margin-bottom:12px}
+.why-card p{color:var(--muted);font-size:13px;line-height:2}
+
+/* FAQ */
+.faq-list{max-width:850px;margin:auto;display:grid;gap:13px}
+.faq-item{
+    background:linear-gradient(145deg,#121a27,#0c121c);
+    border:1px solid var(--border);border-radius:16px;overflow:hidden;
+    transition:.3s;
+}
+.faq-item.open{border-color:rgba(87,166,255,.35)}
+.faq-question{
+    width:100%;border:0;background:transparent;color:var(--text);
+    display:flex;align-items:center;justify-content:space-between;
+    gap:15px;padding:20px;text-align:right;font-size:14px;font-weight:800;
+}
+.faq-symbol{
+    color:var(--cyan);font-size:22px;flex-shrink:0;
+    transition:.3s;
+}
+.faq-answer{
+    max-height:0;overflow:hidden;
+    transition:max-height .35s ease,padding .35s ease;
+    color:var(--muted);font-size:13px;line-height:2;
+    padding:0 20px;
+}
+.faq-item.open .faq-answer{max-height:180px;padding:0 20px 20px}
+.faq-item.open .faq-symbol{transform:rotate(45deg)}
+
+/* CONTACT */
+.contact-section{padding:70px 0}
+.contact-box{
+    background:linear-gradient(135deg,#132233,#10252c);
+    border:1px solid rgba(66,229,212,.2);
+    border-radius:30px;padding:50px 30px;
+    text-align:center;position:relative;overflow:hidden;
+}
+.contact-box h2{font-size:30px;margin-bottom:15px}
+.contact-box p{color:var(--muted);line-height:2;margin-bottom:25px}
+.telegram-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:15px 25px;background:linear-gradient(135deg,var(--blue),var(--cyan));
+    color:#07111b;border-radius:14px;font-weight:900;transition:.3s;
+}
+.telegram-btn:hover{transform:translateY(-4px)}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--border);padding:35px 0;margin-top:40px}
+.footer-inner{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:20px;
+}
+.footer-text{color:var(--muted);font-size:12px;line-height:2}
+.footer-logo{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:20px}
+
+/* DEVELOPER */
+.developer-button{
+    position:fixed;bottom:25px;left:25px;z-index:1500;
+    width:60px;height:60px;border:0;border-radius:20px;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    color:#07111b;font-size:28px;
+    box-shadow:0 10px 35px rgba(87,166,255,.3);transition:.3s;
+}
+.developer-button:hover{transform:scale(1.08)}
+.developer-panel{
+    position:fixed;bottom:100px;left:25px;width:300px;
+    max-width:calc(100% - 40px);background:#111824;
+    border:1px solid rgba(87,166,255,.25);border-radius:22px;
+    padding:25px;z-index:1500;box-shadow:0 20px 70px rgba(0,0,0,.5);
+    display:none;
+}
+.developer-panel.show{display:block;animation:fadeUp .3s ease}
+.dev-head{display:flex;align-items:center;gap:15px;margin-bottom:20px}
+.dev-avatar{
+    width:55px;height:55px;display:flex;align-items:center;
+    justify-content:center;border-radius:18px;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    color:#07111b;font-size:26px;
+}
+.dev-head h3{font-size:17px}
+.dev-head span{color:var(--muted);font-size:12px}
+.dev-info{color:#d4deeb;line-height:2;font-size:13px}
+.dev-info p{margin-bottom:10px}
+.dev-close,.modal-close{
+    position:absolute;top:12px;left:12px;
+    background:transparent;border:0;color:var(--muted);font-size:22px;
+}
+
+/* PRO MODAL */
+.modal-overlay{
+    position:fixed;inset:0;z-index:2000;
+    background:rgba(0,0,0,.75);backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.show{display:flex}
+.modal{
+    width:430px;max-width:100%;background:#111824;
+    border:1px solid rgba(87,166,255,.25);
+    border-radius:25px;padding:35px;position:relative;
+    animation:fadeUp .3s ease;
+}
+.modal-icon{
+    width:65px;height:65px;border-radius:20px;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    color:#07111b;display:flex;align-items:center;
+    justify-content:center;font-size:28px;margin:0 auto 20px;
+}
+.modal h2{text-align:center;font-size:23px;margin-bottom:10px}
+.modal p{text-align:center;color:var(--muted);font-size:13px;line-height:2;margin-bottom:25px}
+.code-input{
+    width:100%;padding:15px;border-radius:14px;
+    border:1px solid var(--border);background:#0b111a;
+    color:white;outline:none;font-family:'Space Grotesk',sans-serif;
+    text-align:center;font-size:16px;margin-bottom:15px;direction:ltr;
+}
+.code-input:focus{border-color:var(--blue)}
+.modal-submit{
+    width:100%;padding:15px;border:0;border-radius:14px;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    color:#07111b;font-weight:900;font-size:15px;
+}
+.code-message{text-align:center;font-size:13px;margin-top:15px;min-height:25px;color:#ff7777}
+
+/* ANIMATION */
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(25px)}
+    to{opacity:1;transform:translateY(0)}
+}
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-12px)}
+}
+.reveal{opacity:0;transform:translateY(25px);transition:.8s}
+.reveal.active{opacity:1;transform:translateY(0)}
+</style>
+
+<style>
+/* RESPONSIVE */
+@media(max-width:1050px){
+    .menu-links{gap:12px}
+    .search-box{width:190px}
+    .journey-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:950px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-content{text-align:center}
+    .hero-description{margin-right:auto;margin-left:auto}
+    .hero-buttons,.hero-note{justify-content:center}
+    .hero-visual{width:min(650px,95%);margin:35px auto}
+    .languages-grid{grid-template-columns:repeat(2,1fr)}
+    .why-grid{grid-template-columns:repeat(2,1fr)}
+    .menu-links{display:none}
+    .menu-toggle{display:block}
+}
+@media(max-width:700px){
+    .nav-inner{min-height:70px;flex-wrap:wrap;padding:10px 0}
+    .nav-actions{width:100%}
+    .search-box{flex:1;width:auto}
+    .logo-text h1{font-size:20px}
+    .hero{padding:60px 0 40px;min-height:auto}
+    .hero-title{font-size:37px}
+    .hero-description{font-size:14px}
+    .code-content{font-size:12px;padding:20px 15px}
+    .floating-badge{font-size:10px;padding:10px}
+    .badge-top{left:0}
+    .badge-bottom{right:0}
+    .stats{grid-template-columns:1fr;padding-bottom:40px}
+    .pricing-grid{grid-template-columns:1fr}
+    .price-card{padding:25px}
+    .languages-grid,.why-grid{grid-template-columns:1fr}
+    .journey-grid{grid-template-columns:1fr}
+    .editor-workspace{grid-template-columns:1fr}
+    .editor-preview-area{border-right:0;border-top:1px solid var(--border)}
+    .section{padding:58px 0}
+    .section-title{font-size:30px}
+    .contact-box{padding:35px 20px}
+    .contact-box h2{font-size:24px}
+    .footer-inner{text-align:center;justify-content:center}
+    .developer-button{bottom:18px;left:18px;width:55px;height:55px}
+    .developer-panel{bottom:85px;left:18px}
+    .modal{padding:28px 20px}
+}
+@media(max-width:380px){
+    .hero-title{font-size:31px}
+    .logo-icon{width:42px;height:42px}
+    .lang-btn{padding:10px}
+    .search-box input{font-size:11px}
+    .editor-actions button{padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+        scroll-behavior:auto!important;
+    }
+}
+</style>
+</head>
+<body><!-- NAVBAR -->
+<header class="navbar">
+<div class="container nav-inner">
+
+<a href="#" class="logo">
+    <div class="logo-icon">C</div>
+    <div class="logo-text">
+        <h1>CodeMaster</h1>
+        <span id="logoSubtitle">منصة تعلم البرمجة</span>
+    </div>
+</a>
+
+<nav class="menu-links">
+    <a href="#pricing" id="navPricing">الاشتراكات</a>
+    <a href="#languages" id="navLanguages">اللغات</a>
+    <a href="#journey" id="navJourney">رحلة التعلم</a>
+    <a href="#editor" id="navEditor">محرر الأكواد</a>
+    <a href="#why" id="navWhy">مميزاتنا</a>
+    <a href="#faq" id="navFAQ">الأسئلة الشائعة</a>
+    <a href="#contact" id="navContact">تواصل معنا</a>
+</nav>
+
+<div class="nav-actions">
+    <form class="search-box" id="searchForm">
+        <input type="search" id="searchInput"
+        placeholder="ابحث عن لغة أو قسم..." autocomplete="off">
+        <button type="submit" id="searchButton">بحث</button>
+    </form>
+    <button class="lang-btn" id="languageToggle">🌐 EN</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+</div>
+
+</div>
+
+<nav class="mobile-menu" id="mobileMenu">
+    <a href="#pricing" id="mobilePricing">الاشتراكات</a>
+    <a href="#languages" id="mobileLanguages">اللغات</a>
+    <a href="#journey" id="mobileJourney">رحلة التعلم</a>
+    <a href="#editor" id="mobileEditor">محرر الأكواد</a>
+    <a href="#why" id="mobileWhy">مميزاتنا</a>
+    <a href="#faq" id="mobileFAQ">الأسئلة الشائعة</a>
+    <a href="#contact" id="mobileContact">تواصل معنا</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container hero-grid">
+
+<div class="hero-content">
+    <div class="hero-badge" id="heroBadge">✦ مستقبلك يبدأ بسطر كود</div>
+
+    <h2 class="hero-title" id="heroTitle">
+        مش مجرد تعلم..<br>
+        <span class="gradient-text">ابدأ صناعة مستقبلك</span>
+    </h2>
+
+    <p class="hero-description" id="heroDescription">
+        تعلم البرمجة بطريقة بسيطة ومنظمة. ابدأ من الصفر،
+        افهم الأساسيات، وطور مهاراتك خطوة بخطوة داخل منصة CodeMaster.
+    </p>
+
+    <div class="hero-buttons">
+        <button class="primary-btn" id="heroStartButton">ابدأ التعلم الآن ←</button>
+        <button class="secondary-btn" id="heroExploreButton">اكتشف المنصة</button>
+    </div>
+
+    <div class="hero-note" id="heroNote">
+        <span>●</span> تعلم تدريجي · تطبيق عملي · محتوى منظم
+    </div>
+</div>
+
+<div class="hero-visual">
+    <div class="floating-badge badge-top">
+        <strong>100%</strong> تعلم عملي
+    </div>
+
+    <div class="code-window">
+        <div class="window-header">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <div class="window-label">CodeMaster / Start</div>
+        </div>
+
+        <div class="code-content">
+            <div><span class="purple">const</span> <span class="blue">future</span> = {</div>
+            <div style="padding-left:25px"><span class="white">skills</span>: <span class="green">"Programming"</span>,</div>
+            <div style="padding-left:25px"><span class="white">learning</span>: <span class="orange">"Continuous"</span>,</div>
+            <div style="padding-left:25px"><span class="white">success</span>: <span class="green">"Built by you"</span></div>
+            <div>};</div>
+            <br>
+            <div><span class="purple">function</span> <span class="blue">startJourney</span>() {</div>
+            <div style="padding-left:25px"><span class="purple">return</span> <span class="green">"Start today!"</span>;</div>
+            <div>}</div>
+            <br>
+            <div class="comment">// Your next step is here.</div>
+        </div>
+
+        <div class="code-footer">
+            <span>JavaScript</span>
+            <span class="code-status">● Ready to learn</span>
+        </div>
+    </div>
+
+    <div class="floating-badge badge-bottom"><strong>CodeMaster</strong> ✦</div>
+</div>
+
+</div>
+</section>
+
+<!-- STATS -->
+<section class="container stats reveal">
+    <div class="stat-card">
+        <div class="stat-number">6</div>
+        <div class="stat-text" id="stat1">لغات برمجة</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">∞</div>
+        <div class="stat-text" id="stat2">فرص للتعلم والتطوير</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">0</div>
+        <div class="stat-text" id="stat3">تكلفة البداية</div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="section reveal" id="pricing">
+<div class="container">
+    <div class="section-header">
+        <div class="section-tag" id="pricingTag">خطتك للتعلم</div>
+        <h2 class="section-title" id="pricingTitle">اختر طريقك</h2>
+        <p class="section-description" id="pricingDescription">
+            ابدأ مجانًا، أو استعد لتجربة تعليمية متقدمة.
+        </p>
+    </div>
+
+    <div class="pricing-grid">
+
+        <div class="price-card">
+            <div class="price-top">
+                <div class="price-name" id="freeName">FREE</div>
+                <div class="price-label" id="freeLabel">البداية</div>
+            </div>
+            <div class="price-value">0 <span id="freeCurrency">جنيه</span></div>
+            <p class="price-description" id="freeDescription">
+                ابدأ رحلتك في البرمجة من غير تكلفة.
+            </p>
+            <ul class="price-features">
+                <li><span class="check-icon">✓</span><span id="freeFeature1">كورسات مبسطة</span></li>
+                <li><span class="check-icon">✓</span><span id="freeFeature2">حل تفاعلي</span></li>
+                <li><span class="check-icon">✓</span><span id="freeFeature3">تعلم خطوة بخطوة</span></li>
+                <li><span class="check-icon">✓</span><span id="freeFeature4">البدء بدون اشتراك</span></li>
+            </ul>
+            <button class="price-button" id="freeButton">دخول المنصة</button>
+        </div>
+
+        <div class="price-card pro">
+            <div class="price-top">
+                <div class="price-name">PRO</div>
+                <div class="price-label" id="proLabel">تجربة متقدمة</div>
+            </div>
+            <div class="price-value">50 <span id="proCurrency">جنيه / شهريًا</span></div>
+            <p class="price-description" id="proDescription">
+                تجربة أوسع للتعلم والتدريب والتطوير.
+            </p>
+            <ul class="price-features">
+                <li><span class="check-icon">✓</span><span id="proFeature1">كورسات كاملة</span></li>
+                <li><span class="check-icon">✓</span><span id="proFeature2">فيديوهات شرح</span></li>
+                <li><span class="check-icon">✓</span><span id="proFeature3">اختبارات</span></li>
+                <li><span class="check-icon">✓</span><span id="proFeature4">حل تفاعلي</span></li>
+            </ul>
+            <button class="price-button pro-button" id="proButton">دخول PRO</button>
+        </div>
+
+    </div>
+</div>
+</section><!-- LANGUAGES -->
+<section class="section reveal" id="languages">
+<div class="container">
+
+    <div class="section-header">
+        <div class="section-tag" id="languagesTag">اختر لغة</div>
+        <h2 class="section-title" id="languagesTitle">عالم البرمجة بين إيديك</h2>
+        <p class="section-description" id="languagesDescription">
+            تعرف على أشهر لغات البرمجة وابدأ رحلتك.
+        </p>
+    </div>
+
+    <div class="languages-grid" id="languagesGrid">
+
+        <div class="language-card" data-name="html اتش تي ام ال">
+            <img class="lang-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">
+            <h3>HTML</h3>
+            <p id="descHTML">تعلم بناء صفحات الويب وتنظيم محتواها.</p>
+            <span class="language-level" id="levelHTML">بداية الويب</span>
+            <div class="lang-number">01</div>
+        </div>
+
+        <div class="language-card" data-name="css سي اس اس">
+            <img class="lang-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
+            <h3>CSS</h3>
+            <p id="descCSS">تعلم تصميم صفحات الويب وتنسيقها.</p>
+            <span class="language-level" id="levelCSS">تصميم وتنسيق</span>
+            <div class="lang-number">02</div>
+        </div>
+
+        <div class="language-card" data-name="javascript js جافاسكريبت">
+            <img class="lang-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+            <h3>JavaScript</h3>
+            <p id="descJS">تعلم جعل صفحات الويب تفاعلية.</p>
+            <span class="language-level" id="levelJS">التفاعل والبرمجة</span>
+            <div class="lang-number">03</div>
+        </div>
+
+        <div class="language-card" data-name="python بايثون">
+            <img class="lang-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+            <h3>Python</h3>
+            <p id="descPython">لغة سهلة للمبتدئين وتستخدم في مجالات متعددة.</p>
+            <span class="language-level" id="levelPython">متعددة الاستخدامات</span>
+            <div class="lang-number">04</div>
+        </div>
+
+        <div class="language-card" data-name="java جافا">
+            <img class="lang-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
+            <h3>Java</h3>
+            <p id="descJava">تعرف على البرمجة وتطوير التطبيقات.</p>
+            <span class="language-level" id="levelJava">تطوير التطبيقات</span>
+            <div class="lang-number">05</div>
+        </div>
+
+        <div class="language-card" data-name="cpp c++ سي بلس بلس">
+            <img class="lang-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++">
+            <h3>C++</h3>
+            <p id="descCPP">تعلم لغة قوية في البرمجة والتطوير.</p>
+            <span class="language-level" id="levelCPP">أساسيات متقدمة</span>
+            <div class="lang-number">06</div>
+        </div>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        لم يتم العثور على نتائج مطابقة لبحثك.
+    </div>
+</div>
+</section>
+
+<!-- LEARNING JOURNEY -->
+<section class="section reveal" id="journey">
+<div class="container">
+
+    <div class="section-header">
+        <div class="section-tag" id="journeyTag">خطتك خطوة بخطوة</div>
+        <h2 class="section-title" id="journeyTitle">رحلتك من مبتدئ إلى صانع مشاريع</h2>
+        <p class="section-description" id="journeyDescription">
+            مسار واضح يساعدك تعرف تبدأ منين، وتتعلم إيه بعد كده.
+        </p>
+    </div>
+
+    <div class="journey-grid">
+
+        <div class="journey-card">
+            <div class="journey-number">01</div>
+            <h3 id="journey1Title">ابدأ من الصفر</h3>
+            <p id="journey1Text">افهم أساسيات البرمجة وطريقة التفكير المنطقي وحل المشكلات.</p>
+            <span class="journey-time" id="journey1Time">المرحلة الأولى</span>
+        </div>
+
+        <div class="journey-card">
+            <div class="journey-number">02</div>
+            <h3 id="journey2Title">تعلم الأساسيات</h3>
+            <p id="journey2Text">ادرس اللغة التي اخترتها وتدرب على كتابة الأكواد بنفسك.</p>
+            <span class="journey-time" id="journey2Time">المرحلة الثانية</span>
+        </div>
+
+        <div class="journey-card">
+            <div class="journey-number">03</div>
+            <h3 id="journey3Title">طبّق واختبر</h3>
+            <p id="journey3Text">نفذ تدريبات واختبارات صغيرة لتتأكد إنك فهمت كل درس.</p>
+            <span class="journey-time" id="journey3Time">المرحلة الثالثة</span>
+        </div>
+
+        <div class="journey-card">
+            <div class="journey-number">04</div>
+            <h3 id="journey4Title">ابنِ مشروعك</h3>
+            <p id="journey4Text">اجمع المهارات التي تعلمتها في مشروع عملي من تنفيذك.</p>
+            <span class="journey-time" id="journey4Time">المرحلة الرابعة</span>
+        </div>
+
+    </div>
+
+    <div class="journey-note" id="journeyNote">
+        <strong>نصيحة:</strong>
+        لا تستعجل الانتقال من مرحلة للتانية. الفهم والتطبيق أهم من حفظ الأكواد.
+    </div>
+
+</div>
+</section>
+
+<!-- CODE EDITOR -->
+<section class="section editor-section reveal" id="editor">
+<div class="container">
+
+    <div class="section-header">
+        <div class="section-tag" id="editorTag">جرّب بنفسك</div>
+        <h2 class="section-title" id="editorTitle">محرر الأكواد التفاعلي</h2>
+        <p class="section-description" id="editorDescription">
+            اكتب كود HTML وشاهد النتيجة مباشرة داخل الصفحة.
+        </p>
+    </div>
+
+    <div class="editor-shell">
+
+        <div class="editor-topbar">
+            <div class="editor-title">CodeMaster <span>Playground</span></div>
+            <div class="editor-actions">
+                <button class="run-button" id="runCodeButton">▶ تشغيل الكود</button>
+                <button id="resetCodeButton">إعادة المثال</button>
+            </div>
+        </div>
+
+        <div class="editor-workspace">
+
+            <div class="editor-input-area">
+                <div class="editor-label">
+                    <span id="editorCodeLabel">اكتب كود HTML هنا</span>
+                    <span>HTML</span>
+                </div>
+                <textarea class="editor-textarea" id="editorCode" spellcheck="false"><h1>أهلاً بك في CodeMaster!</h1>
+<p>دي أول تجربة ليك في محرر الأكواد.</p>
+<button onclick="this.innerText='أحسنت! 🎉'">اضغط هنا</button>
+<style>
+body { font-family: Arial; text-align: center; padding: 25px; }
+h1 { color: #1677d2; }
+button { padding: 10px 18px; cursor: pointer; }
+</style></textarea>
+            </div>
+
+            <div class="editor-preview-area">
+                <div class="editor-label">
+                    <span id="editorPreviewLabel">معاينة النتيجة</span>
+                    <span>PREVIEW</span>
+                </div>
+                <iframe class="editor-preview" id="editorPreview" title="Code Preview" sandbox="allow-scripts"></iframe>
+            </div>
+
+        </div>
+
+        <div class="editor-hint" id="editorHint">
+            <strong>معلومة:</strong>
+            المحرر ده للتجربة التعليمية السريعة. اكتب كودك واضغط تشغيل الكود لمشاهدة النتيجة.
+        </div>
+
+    </div>
+</div>
+</section><!-- WHY CODEMASTER -->
+<section class="section reveal" id="why">
+<div class="container">
+
+    <div class="section-header">
+        <div class="section-tag" id="whyTag">لماذا CodeMaster؟</div>
+        <h2 class="section-title" id="whyTitle">تجربة تعلم مختلفة</h2>
+        <p class="section-description" id="whyDescription">
+            هدفنا إنك تفهم البرمجة مش مجرد تحفظ الأكواد.
+        </p>
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <div class="why-icon">🧠</div>
+            <h3 id="why1Title">تعلم من الصفر</h3>
+            <p id="why1Text">محتوى مبسط يساعدك تبدأ حتى لو معندكش أي خبرة.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">💻</div>
+            <h3 id="why2Title">تطبيق عملي</h3>
+            <p id="why2Text">تعلم من خلال الأمثلة والتطبيقات بدل الاكتفاء بالنظريات.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">🚀</div>
+            <h3 id="why3Title">تطوير مستمر</h3>
+            <p id="why3Text">اكتسب المهارات وطور مستواك خطوة بخطوة.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">📚</div>
+            <h3 id="why4Title">محتوى منظم</h3>
+            <p id="why4Text">ابدأ بالأساسيات ثم انتقل للمستويات الأكثر تقدمًا.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">🎯</div>
+            <h3 id="why5Title">اختبارات</h3>
+            <p id="why5Text">اختبر فهمك وتأكد من تقدمك أثناء التعلم.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">🌟</div>
+            <h3 id="why6Title">بناء المستقبل</h3>
+            <p id="why6Text">البرمجة مهارة تساعدك على بناء أفكارك ومشاريعك.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="section reveal" id="faq">
+<div class="container">
+
+    <div class="section-header">
+        <div class="section-tag" id="faqTag">محتاج تعرف إيه؟</div>
+        <h2 class="section-title" id="faqTitle">الأسئلة الشائعة</h2>
+        <p class="section-description" id="faqDescription">
+            إجابات سريعة عن أهم الأسئلة قبل ما تبدأ رحلتك.
+        </p>
+    </div>
+
+    <div class="faq-list">
+
+        <div class="faq-item">
+            <button class="faq-question" type="button">
+                <span id="faqQ1">هل أقدر أبدأ من غير أي خبرة في البرمجة؟</span>
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer" id="faqA1">
+                أيوه، المحتوى مصمم لمساعدة المبتدئ على فهم الأساسيات والتدرج في التعلم خطوة بخطوة.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" type="button">
+                <span id="faqQ2">هل الخطة المجانية متاحة؟</span>
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer" id="faqA2">
+                أيوه، تقدر تبدأ من خطة FREE بدون اشتراك من خلال زر دخول المنصة.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" type="button">
+                <span id="faqQ3">إيه الفرق بين FREE و PRO؟</span>
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer" id="faqA3">
+                الخطة المجانية بتوفر محتوى مبسط، أما PRO فهي مخصصة لتجربة تعليمية أوسع عند تفعيل محتواها.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" type="button">
+                <span id="faqQ4">هل لازم أتعلم كل لغات البرمجة؟</span>
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer" id="faqA4">
+                لا، اختار اللغة المناسبة لهدفك وابدأ فيها. المهم تتعلم الأساسيات وتطبق باستمرار.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" type="button">
+                <span id="faqQ5">هل أقدر أتعلم من الموبايل؟</span>
+                <span class="faq-symbol">+</span>
+            </button>
+            <div class="faq-answer" id="faqA5">
+                تقدر تتصفح المنصة وتقرأ الدروس من الموبايل، والمحرر التجريبي يعمل داخل المتصفح.
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section reveal" id="contact">
+<div class="container">
+    <div class="contact-box">
+        <h2 id="contactTitle">عندك سؤال؟</h2>
+        <p id="contactDescription">تواصل معنا من خلال تيليجرام.</p>
+        <a href="https://t.me/Saif57a" target="_blank"
+        rel="noopener noreferrer" class="telegram-btn" id="telegramButton">
+            ✈ Telegram @Saif57a
+        </a>
+    </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container footer-inner">
+    <div class="footer-logo">CodeMaster</div>
+    <div class="footer-text" id="footerText">
+        منصة تعلم البرمجة خطوة بخطوة.<br>
+        جميع الحقوق محفوظة © CodeMaster
+    </div>
+</div>
+</footer>
+
+<!-- DEVELOPER BUTTON -->
+<button class="developer-button" id="developerButton" aria-label="المطور">🤖</button>
+
+<div class="developer-panel" id="developerPanel">
+    <button class="dev-close" id="devClose">×</button>
+    <div class="dev-head">
+        <div class="dev-avatar">🤖</div>
+        <div>
+            <h3 id="devName">سيف عادل</h3>
+            <span id="devRole">مطور CodeMaster</span>
+        </div>
+    </div>
+    <div class="dev-info">
+        <p id="devSchool">🎓 الصف الثاني الثانوي</p>
+        <p id="devGoal">هدف CodeMaster هو تعليم البرمجة بطريقة سهلة، تفاعلية ومبسطة للجميع.</p>
+    </div>
+</div>
+
+<!-- PRO MODAL -->
+<div class="modal-overlay" id="proModal">
+    <div class="modal">
+        <button class="modal-close" id="modalClose">×</button>
+        <div class="modal-icon">⚡</div>
+        <h2 id="modalTitle">دخول منصة PRO</h2>
+        <p id="modalDescription">أدخل كود الاشتراك الخاص بك للدخول.</p>
+        <input type="text" class="code-input" id="proCodeInput"
+        placeholder="Enter your code" autocomplete="off" maxlength="20">
+        <button class="modal-submit" id="checkCodeButton">تحقق من الكود</button>
+        <div class="code-message" id="codeMessage"></div>
+    </div>
+</div><script>
+/* =========================
+   ELEMENTS
+========================= */
+const searchInput = document.getElementById("searchInput");
+const searchForm = document.getElementById("searchForm");
+const languageCards = document.querySelectorAll(".language-card");
+const noResults = document.getElementById("noResults");
+
+/* =========================
+   SEARCH
+   البحث في اللغات وإظهار النتائج
+========================= */
+function searchLanguages(){
+    const value = searchInput.value.trim().toLowerCase();
+    let found = 0;
+
+    languageCards.forEach(card=>{
+        const name = card.dataset.name.toLowerCase();
+        const title = card.querySelector("h3").textContent.toLowerCase();
+        const match = name.includes(value) || title.includes(value);
+
+        card.style.display = match ? "" : "none";
+        if(match) found++;
+    });
+
+    noResults.style.display = found === 0 ? "block" : "none";
+
+    document.getElementById("languages").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+searchForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    searchLanguages();
+});
+
+searchInput.addEventListener("input",function(){
+    const value = searchInput.value.trim();
+
+    if(value === ""){
+        languageCards.forEach(card=>card.style.display="");
+        noResults.style.display="none";
+        return;
+    }
+
+    const normalized = value.toLowerCase();
+    let found = 0;
+
+    languageCards.forEach(card=>{
+        const name = card.dataset.name.toLowerCase();
+        const title = card.querySelector("h3").textContent.toLowerCase();
+        const match = name.includes(normalized) || title.includes(normalized);
+        card.style.display = match ? "" : "none";
+        if(match) found++;
+    });
+
+    noResults.style.display = found === 0 ? "block" : "none";
+});
+
+/* =========================
+   HERO AND FREE BUTTONS
+========================= */
+document.getElementById("heroStartButton").addEventListener("click",()=>{
+    window.location.href="free.html";
+});
+
+document.getElementById("freeButton").addEventListener("click",()=>{
+    window.location.href="free.html";
+});
+
+document.getElementById("heroExploreButton").addEventListener("click",()=>{
+    document.getElementById("languages").scrollIntoView({behavior:"smooth"});
+});
+
+/* =========================
+   MOBILE MENU
+========================= */
+const menuToggle = document.getElementById("menuToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuToggle.addEventListener("click",()=>{
+    mobileMenu.classList.toggle("show");
+    menuToggle.textContent = mobileMenu.classList.contains("show") ? "×" : "☰";
+});
+
+mobileMenu.querySelectorAll("a").forEach(link=>{
+    link.addEventListener("click",()=>{
+        mobileMenu.classList.remove("show");
+        menuToggle.textContent="☰";
+    });
+});
+
+/* =========================
+   PRO ACCESS
+========================= */
+const proCodes = [
+    "839174620583",
+    "472906183751",
+    "615839204762",
+    "928461750394",
+    "304817629583",
+    "756203918467",
+    "183695720841",
+    "649281503976",
+    "507316849205",
+    "891520473618"
+];
+
+const proModal = document.getElementById("proModal");
+const proCodeInput = document.getElementById("proCodeInput");
+const codeMessage = document.getElementById("codeMessage");
+
+document.getElementById("proButton").addEventListener("click",()=>{
+    proModal.classList.add("show");
+    codeMessage.textContent="";
+    proCodeInput.value="";
+    proCodeInput.focus();
+});
+
+function closeProModal(){
+    proModal.classList.remove("show");
+}
+document.getElementById("modalClose").addEventListener("click",closeProModal);
+
+proModal.addEventListener("click",e=>{
+    if(e.target===proModal) closeProModal();
+});
+
+function checkProCode(){
+    const code=proCodeInput.value.trim();
+    const data=translations[currentLanguage];
+
+    if(proCodes.includes(code)){
+        codeMessage.style.color="#42e5d4";
+        codeMessage.textContent=data.codeCorrect;
+        setTimeout(()=>{
+            window.location.href="pro.html";
+        },700);
+    }else{
+        codeMessage.style.color="#ff7777";
+        codeMessage.textContent=data.codeWrong;
+    }
+}
+
+document.getElementById("checkCodeButton").addEventListener("click",checkProCode);
+
+proCodeInput.addEventListener("keydown",e=>{
+    if(e.key==="Enter") checkProCode();
+});
+
+/* =========================
+   DEVELOPER PANEL
+========================= */
+const developerButton=document.getElementById("developerButton");
+const developerPanel=document.getElementById("developerPanel");
+
+developerButton.addEventListener("click",()=>{
+    developerPanel.classList.toggle("show");
+});
+
+document.getElementById("devClose").addEventListener("click",()=>{
+    developerPanel.classList.remove("show");
+});
+
+document.addEventListener("click",e=>{
+    if(!developerPanel.contains(e.target) &&
+       !developerButton.contains(e.target)){
+        developerPanel.classList.remove("show");
+    }
+});
+
+/* =========================
+   CODE EDITOR
+========================= */
+const editorCode=document.getElementById("editorCode");
+const editorPreview=document.getElementById("editorPreview");
+
+const starterCode=`<h1>أهلاً بك في CodeMaster!</h1>
+<p>دي أول تجربة ليك في محرر الأكواد.</p>
+<button onclick="this.innerText='أحسنت! 🎉'">اضغط هنا</button>
+<style>
+body { font-family: Arial; text-align: center; padding: 25px; }
+h1 { color: #1677d2; }
+button { padding: 10px 18px; cursor: pointer; }
+</style>`;
+
+function runEditorCode(){
+    editorPreview.srcdoc=editorCode.value;
+}
+
+document.getElementById("runCodeButton").addEventListener("click",runEditorCode);
+
+document.getElementById("resetCodeButton").addEventListener("click",()=>{
+    editorCode.value=starterCode;
+    runEditorCode();
+});
+
+runEditorCode();
+
+/* =========================
+   FAQ ACCORDION
+========================= */
+document.querySelectorAll(".faq-question").forEach(button=>{
+    button.addEventListener("click",()=>{
+        const item=button.closest(".faq-item");
+        const wasOpen=item.classList.contains("open");
+
+        document.querySelectorAll(".faq-item").forEach(other=>{
+            other.classList.remove("open");
+        });
+
+        if(!wasOpen) item.classList.add("open");
+    });
+});
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+const revealElements=document.querySelectorAll(".reveal");
+
+function revealOnScroll(){
+    revealElements.forEach(element=>{
+        const top=element.getBoundingClientRect().top;
+        if(top < window.innerHeight-80){
+            element.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("scroll",revealOnScroll,{passive:true});
+window.addEventListener("load",revealOnScroll);
+revealOnScroll();/* =========================
+   LANGUAGE SYSTEM
+========================= */
+const translations={
+
+ar:{
+    logoSubtitle:"منصة تعلم البرمجة",
+    navPricing:"الاشتراكات",
+    navLanguages:"اللغات",
+    navJourney:"رحلة التعلم",
+    navEditor:"محرر الأكواد",
+    navWhy:"مميزاتنا",
+    navFAQ:"الأسئلة الشائعة",
+    navContact:"تواصل معنا",
+
+    mobilePricing:"الاشتراكات",
+    mobileLanguages:"اللغات",
+    mobileJourney:"رحلة التعلم",
+    mobileEditor:"محرر الأكواد",
+    mobileWhy:"مميزاتنا",
+    mobileFAQ:"الأسئلة الشائعة",
+    mobileContact:"تواصل معنا",
+
+    searchPlaceholder:"ابحث عن لغة أو قسم...",
+    searchButton:"بحث",
+
+    heroBadge:"✦ مستقبلك يبدأ بسطر كود",
+    heroTitle:'مش مجرد تعلم..<br><span class="gradient-text">ابدأ صناعة مستقبلك</span>',
+    heroDescription:"تعلم البرمجة بطريقة بسيطة ومنظمة. ابدأ من الصفر، افهم الأساسيات، وطور مهاراتك خطوة بخطوة داخل منصة CodeMaster.",
+    heroStart:"ابدأ التعلم الآن ←",
+    heroExplore:"اكتشف المنصة",
+    heroNote:"● تعلم تدريجي · تطبيق عملي · محتوى منظم",
+
+    stat1:"لغات برمجة",
+    stat2:"فرص للتعلم والتطوير",
+    stat3:"تكلفة البداية",
+
+    pricingTag:"خطتك للتعلم",
+    pricingTitle:"اختر طريقك",
+    pricingDescription:"ابدأ مجانًا، أو استعد لتجربة تعليمية متقدمة.",
+
+    freeName:"FREE",
+    freeLabel:"البداية",
+    freeCurrency:"جنيه",
+    freeDescription:"ابدأ رحلتك في البرمجة من غير تكلفة.",
+    freeFeature1:"كورسات مبسطة",
+    freeFeature2:"حل تفاعلي",
+    freeFeature3:"تعلم خطوة بخطوة",
+    freeFeature4:"البدء بدون اشتراك",
+    freeButton:"دخول المنصة",
+
+    proLabel:"تجربة متقدمة",
+    proCurrency:"جنيه / شهريًا",
+    proDescription:"تجربة أوسع للتعلم والتدريب والتطوير.",
+    proFeature1:"كورسات كاملة",
+    proFeature2:"فيديوهات شرح",
+    proFeature3:"اختبارات",
+    proFeature4:"حل تفاعلي",
+    proButton:"دخول PRO",
+
+    languagesTag:"اختر لغة",
+    languagesTitle:"عالم البرمجة بين إيديك",
+    languagesDescription:"تعرف على أشهر لغات البرمجة وابدأ رحلتك.",
+    descHTML:"تعلم بناء صفحات الويب وتنظيم محتواها.",
+    descCSS:"تعلم تصميم صفحات الويب وتنسيقها.",
+    descJS:"تعلم جعل صفحات الويب تفاعلية.",
+    descPython:"لغة سهلة للمبتدئين وتستخدم في مجالات متعددة.",
+    descJava:"تعرف على البرمجة وتطوير التطبيقات.",
+    descCPP:"تعلم لغة قوية في البرمجة والتطوير.",
+    levelHTML:"بداية الويب",
+    levelCSS:"تصميم وتنسيق",
+    levelJS:"التفاعل والبرمجة",
+    levelPython:"متعددة الاستخدامات",
+    levelJava:"تطوير التطبيقات",
+    levelCPP:"أساسيات متقدمة",
+
+    journeyTag:"خطتك خطوة بخطوة",
+    journeyTitle:"رحلتك من مبتدئ إلى صانع مشاريع",
+    journeyDescription:"مسار واضح يساعدك تعرف تبدأ منين، وتتعلم إيه بعد كده.",
+    journey1Title:"ابدأ من الصفر",
+    journey1Text:"افهم أساسيات البرمجة وطريقة التفكير المنطقي وحل المشكلات.",
+    journey1Time:"المرحلة الأولى",
+    journey2Title:"تعلم الأساسيات",
+    journey2Text:"ادرس اللغة التي اخترتها وتدرب على كتابة الأكواد بنفسك.",
+    journey2Time:"المرحلة الثانية",
+    journey3Title:"طبّق واختبر",
+    journey3Text:"نفذ تدريبات واختبارات صغيرة لتتأكد إنك فهمت كل درس.",
+    journey3Time:"المرحلة الثالثة",
+    journey4Title:"ابنِ مشروعك",
+    journey4Text:"اجمع المهارات التي تعلمتها في مشروع عملي من تنفيذك.",
+    journey4Time:"المرحلة الرابعة",
+    journeyNote:"<strong>نصيحة:</strong> لا تستعجل الانتقال من مرحلة للتانية. الفهم والتطبيق أهم من حفظ الأكواد.",
+
+    editorTag:"جرّب بنفسك",
+    editorTitle:"محرر الأكواد التفاعلي",
+    editorDescription:"اكتب كود HTML وشاهد النتيجة مباشرة داخل الصفحة.",
+    editorCodeLabel:"اكتب كود HTML هنا",
+    editorPreviewLabel:"معاينة النتيجة",
+    runCodeButton:"▶ تشغيل الكود",
+    resetCodeButton:"إعادة المثال",
+    editorHint:"<strong>معلومة:</strong> المحرر ده للتجربة التعليمية السريعة. اكتب كودك واضغط تشغيل الكود لمشاهدة النتيجة.",
+
+    whyTag:"لماذا CodeMaster؟",
+    whyTitle:"تجربة تعلم مختلفة",
+    whyDescription:"هدفنا إنك تفهم البرمجة مش مجرد تحفظ الأكواد.",
+    why1Title:"تعلم من الصفر",
+    why1Text:"محتوى مبسط يساعدك تبدأ حتى لو معندكش أي خبرة.",
+    why2Title:"تطبيق عملي",
+    why2Text:"تعلم من خلال الأمثلة والتطبيقات بدل الاكتفاء بالنظريات.",
+    why3Title:"تطوير مستمر",
+    why3Text:"اكتسب المهارات وطور مستواك خطوة بخطوة.",
+    why4Title:"محتوى منظم",
+    why4Text:"ابدأ بالأساسيات ثم انتقل للمستويات الأكثر تقدمًا.",
+    why5Title:"اختبارات",
+    why5Text:"اختبر فهمك وتأكد من تقدمك أثناء التعلم.",
+    why6Title:"بناء المستقبل",
+    why6Text:"البرمجة مهارة تساعدك على بناء أفكارك ومشاريعك.",
+
+    faqTag:"محتاج تعرف إيه؟",
+    faqTitle:"الأسئلة الشائعة",
+    faqDescription:"إجابات سريعة عن أهم الأسئلة قبل ما تبدأ رحلتك.",
+    faqQ1:"هل أقدر أبدأ من غير أي خبرة في البرمجة؟",
+    faqA1:"أيوه، المحتوى مصمم لمساعدة المبتدئ على فهم الأساسيات والتدرج في التعلم خطوة بخطوة.",
+    faqQ2:"هل الخطة المجانية متاحة؟",
+    faqA2:"أيوه، تقدر تبدأ من خطة FREE بدون اشتراك من خلال زر دخول المنصة.",
+    faqQ3:"إيه الفرق بين FREE و PRO؟",
+    faqA3:"الخطة المجانية بتوفر محتوى مبسط، أما PRO فهي مخصصة لتجربة تعليمية أوسع عند تفعيل محتواها.",
+    faqQ4:"هل لازم أتعلم كل لغات البرمجة؟",
+    faqA4:"لا، اختار اللغة المناسبة لهدفك وابدأ فيها. المهم تتعلم الأساسيات وتطبق باستمرار.",
+    faqQ5:"هل أقدر أتعلم من الموبايل؟",
+    faqA5:"تقدر تتصفح المنصة وتقرأ الدروس من الموبايل، والمحرر التجريبي يعمل داخل المتصفح.",
+
+    contactTitle:"عندك سؤال؟",
+    contactDescription:"تواصل معنا من خلال تيليجرام.",
+    telegramButton:"✈ Telegram @Saif57a",
+    footerText:"منصة تعلم البرمجة خطوة بخطوة.<br>جميع الحقوق محفوظة © CodeMaster",
+
+    devName:"سيف عادل",
+    devRole:"مطور CodeMaster",
+    devSchool:"🎓 الصف الثاني الثانوي",
+    devGoal:"هدف CodeMaster هو تعليم البرمجة بطريقة سهلة، تفاعلية ومبسطة للجميع.",
+
+    modalTitle:"دخول منصة PRO",
+    modalDescription:"أدخل كود الاشتراك الخاص بك للدخول.",
+    modalButton:"تحقق من الكود",
+    modalPlaceholder:"أدخل الكود",
+    codeWrong:"❌ الكود غير صحيح، حاول مرة أخرى.",
+    codeCorrect:"✔ الكود صحيح! جاري الدخول..."
+},
+
+en:{
+    logoSubtitle:"Programming Learning Platform",
+    navPricing:"Plans",
+    navLanguages:"Languages",
+    navJourney:"Learning Path",
+    navEditor:"Code Editor",
+    navWhy:"Features",
+    navFAQ:"FAQ",
+    navContact:"Contact",
+
+    mobilePricing:"Plans",
+    mobileLanguages:"Languages",
+    mobileJourney:"Learning Path",
+    mobileEditor:"Code Editor",
+    mobileWhy:"Features",
+    mobileFAQ:"FAQ",
+    mobileContact:"Contact",
+
+    searchPlaceholder:"Search languages or sections...",
+    searchButton:"Search",
+
+    heroBadge:"✦ Your future starts with code",
+    heroTitle:'More than learning..<br><span class="gradient-text">Build your future</span>',
+    heroDescription:"Learn programming in a simple and organized way. Start from scratch, understand the basics and develop your skills step by step with CodeMaster.",
+    heroStart:"Start Learning ←",
+    heroExplore:"Explore Platform",
+    heroNote:"● Step-by-step learning · Practical training · Organized content",
+
+    stat1:"Programming Languages",
+    stat2:"Learning Opportunities",
+    stat3:"Starting Cost",
+
+    pricingTag:"Your Learning Plan",
+    pricingTitle:"Choose Your Path",
+    pricingDescription:"Start for free or prepare for an advanced learning experience.",
+
+    freeName:"FREE",
+    freeLabel:"Starter",
+    freeCurrency:"EGP",
+    freeDescription:"Start your programming journey without cost.",
+    freeFeature1:"Simplified courses",
+    freeFeature2:"Interactive learning",
+    freeFeature3:"Step-by-step lessons",
+    freeFeature4:"No subscription required",
+    freeButton:"Enter Platform",
+
+    proLabel:"Advanced",
+    proCurrency:"EGP / month",
+    proDescription:"A broader experience for learning and development.",
+    proFeature1:"Complete courses",
+    proFeature2:"Explanation videos",
+    proFeature3:"Exams",
+    proFeature4:"Interactive learning",
+    proButton:"Enter PRO",
+
+    languagesTag:"Choose a language",
+    languagesTitle:"Programming at your fingertips",
+    languagesDescription:"Explore popular programming languages and start your journey.",
+    descHTML:"Learn to build and organize web pages.",
+    descCSS:"Learn to design and style web pages.",
+    descJS:"Learn to make web pages interactive.",
+    descPython:"A beginner-friendly language used in many fields.",
+    descJava:"Learn programming and application development.",
+    descCPP:"Learn a powerful programming language.",
+    levelHTML:"Web foundations",
+    levelCSS:"Design and styling",
+    levelJS:"Interaction and coding",
+    levelPython:"Versatile language",
+    levelJava:"Application development",
+    levelCPP:"Advanced foundations",
+
+    journeyTag:"Your step-by-step plan",
+    journeyTitle:"From beginner to project creator",
+    journeyDescription:"A clear path that helps you know where to start and what to learn next.",
+    journey1Title:"Start from zero",
+    journey1Text:"Understand programming basics, logical thinking and problem solving.",
+    journey1Time:"First stage",
+    journey2Title:"Learn the basics",
+    journey2Text:"Study your chosen language and practice writing code yourself.",
+    journey2Time:"Second stage",
+    journey3Title:"Practice and test",
+    journey3Text:"Complete exercises and short tests to check your understanding.",
+    journey3Time:"Third stage",
+    journey4Title:"Build your project",
+    journey4Text:"Combine your skills in a practical project of your own.",
+    journey4Time:"Fourth stage",
+    journeyNote:"<strong>Tip:</strong> Do not rush through the stages. Understanding and practice matter more than memorizing code.",
+
+    editorTag:"Try it yourself",
+    editorTitle:"Interactive Code Editor",
+    editorDescription:"Write HTML code and see the result directly on the page.",
+    editorCodeLabel:"Write HTML code here",
+    editorPreviewLabel:"Live Preview",
+    runCodeButton:"▶ Run Code",
+    resetCodeButton:"Reset Example",
+    editorHint:"<strong>Note:</strong> This editor is for quick learning experiments. Write your code and press Run Code to see the result.",
+
+    whyTag:"Why CodeMaster?",
+    whyTitle:"A different learning experience",
+    whyDescription:"Our goal is to help you understand programming, not just memorize code.",
+    why1Title:"Start from zero",
+    why1Text:"Simple content that helps you start without prior experience.",
+    why2Title:"Hands-on learning",
+    why2Text:"Learn through examples and applications.",
+    why3Title:"Continuous development",
+    why3Text:"Build your skills step by step.",
+    why4Title:"Organized content",
+    why4Text:"Start with basics and move to advanced levels.",
+    why5Title:"Exams",
+    why5Text:"Test your understanding as you learn.",
+    why6Title:"Build your future",
+    why6Text:"Programming helps you build your ideas and projects.",
+
+    faqTag:"What would you like to know?",
+    faqTitle:"Frequently Asked Questions",
+    faqDescription:"Quick answers to common questions before you begin.",
+    faqQ1:"Can I start without any programming experience?",
+    faqA1:"Yes. The content is designed to help beginners understand the basics and progress step by step.",
+    faqQ2:"Is a free plan available?",
+    faqA2:"Yes. You can start with the FREE plan without a subscription using the Enter Platform button.",
+    faqQ3:"What is the difference between FREE and PRO?",
+    faqA3:"The free plan provides simplified content, while PRO is intended for a broader learning experience when its content is activated.",
+    faqQ4:"Do I need to learn every programming language?",
+    faqA4:"No. Choose the language that fits your goal and start there. Focus on the basics and practice regularly.",
+    faqQ5:"Can I learn using my phone?",
+    faqA5:"You can browse the platform and read lessons on your phone. The demo editor also works in your browser.",
+
+    contactTitle:"Have a question?",
+    contactDescription:"Contact us through Telegram.",
+    telegramButton:"✈ Telegram @Saif57a",
+    footerText:"Learn programming step by step.<br>All rights reserved © CodeMaster",
+
+    devName:"Saif Adel",
+    devRole:"CodeMaster Developer",
+    devSchool:"🎓 Second Year of High School",
+    devGoal:"CodeMaster aims to teach programming in an easy, interactive and simple way.",
+
+    modalTitle:"PRO Platform Access",
+    modalDescription:"Enter your subscription code.",
+    modalButton:"Verify Code",
+    modalPlaceholder:"Enter your code",
+    codeWrong:"❌ Invalid code. Try again.",
+    codeCorrect:"✔ Code accepted! Redirecting..."
+}
+
+};
+
+/* =========================
+   TRANSLATION ELEMENTS
+========================= */
+const translationIDs=[
+    "logoSubtitle",
+    "navPricing","navLanguages","navJourney","navEditor","navWhy","navFAQ","navContact",
+    "mobilePricing","mobileLanguages","mobileJourney","mobileEditor","mobileWhy","mobileFAQ","mobileContact",
+    "heroBadge","heroDescription","heroNote",
+    "stat1","stat2","stat3",
+    "pricingTag","pricingTitle","pricingDescription",
+    "freeName","freeLabel","freeCurrency","freeDescription",
+    "freeFeature1","freeFeature2","freeFeature3","freeFeature4",
+    "proLabel","proCurrency","proDescription",
+    "proFeature1","proFeature2","proFeature3","proFeature4",
+    "languagesTag","languagesTitle","languagesDescription",
+    "descHTML","descCSS","descJS","descPython","descJava","descCPP",
+    "levelHTML","levelCSS","levelJS","levelPython","levelJava","levelCPP",
+    "journeyTag","journeyTitle","journeyDescription",
+    "journey1Title","journey1Text","journey1Time",
+    "journey2Title","journey2Text","journey2Time",
+    "journey3Title","journey3Text","journey3Time",
+    "journey4Title","journey4Text","journey4Time","journeyNote",
+    "editorTag","editorTitle","editorDescription",
+    "editorCodeLabel","editorPreviewLabel","editorHint",
+    "whyTag","whyTitle","whyDescription",
+    "why1Title","why1Text","why2Title","why2Text",
+    "why3Title","why3Text","why4Title","why4Text",
+    "why5Title","why5Text","why6Title","why6Text",
+    "faqTag","faqTitle","faqDescription",
+    "faqQ1","faqA1","faqQ2","faqA2","faqQ3","faqA3",
+    "faqQ4","faqA4","faqQ5","faqA5",
+    "contactTitle","contactDescription","telegramButton",
+    "footerText","devName","devRole","devSchool","devGoal",
+    "modalTitle","modalDescription"
+];
+
+/* =========================
+   APPLY LANGUAGE
+========================= */
+let currentLanguage="ar";
+
+function setLanguage(language){
+    currentLanguage=language;
+    const data=translations[language];
+
+    document.documentElement.lang=language;
+    document.documentElement.dir=language==="ar"?"rtl":"ltr";
+
+    translationIDs.forEach(id=>{
+        const element=document.getElementById(id);
+        if(element && data[id]!==undefined){
+            element.innerHTML=data[id];
+        }
+    });
+
+    searchInput.placeholder=data.searchPlaceholder;
+    document.getElementById("searchButton").textContent=data.searchButton;
+
+    document.getElementById("heroTitle").innerHTML=data.heroTitle;
+    document.getElementById("heroStartButton").textContent=data.heroStart;
+    document.getElementById("heroExploreButton").textContent=data.heroExplore;
+
+    document.getElementById("freeButton").textContent=data.freeButton;
+    document.getElementById("proButton").textContent=data.proButton;
+    document.getElementById("checkCodeButton").textContent=data.modalButton;
+
+    document.getElementById("runCodeButton").textContent=data.runCodeButton;
+    document.getElementById("resetCodeButton").textContent=data.resetCodeButton;
+
+    proCodeInput.placeholder=data.modalPlaceholder;
+
+    document.getElementById("languageToggle").textContent=
+        language==="ar"?"🌐 EN":"🌐 AR";
+
+    if(codeMessage.textContent!==""){
+        codeMessage.textContent="";
+    }
+
+    menuToggle.setAttribute(
+        "aria-label",
+        language==="ar"?"القائمة":"Menu"
+    );
+}
+
+/* LANGUAGE BUTTON */
+document.getElementById("languageToggle").addEventListener("click",()=>{
+    setLanguage(currentLanguage==="ar"?"en":"ar");
+});
+
+/* START IN ARABIC */
+setLanguage("ar");
+
+/* =========================
+   INITIAL SETUP
+========================= */
+window.addEventListener("load",()=>{
+    revealOnScroll();
+    runEditorCode();
+});
+</script>
+
+</body>
+</html>
