@@ -5,13 +5,16 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { DatabaseSync } = require('node:sqlite');
+const { createClient } = require('@libsql/client');
 
 const PORT = process.env.PORT || 3000;
 
 // ---------- قاعدة البيانات ----------
-const db = new DatabaseSync(process.env.DB_PATH || path.join(__dirname, 'codes.db'));
-db.exec(`
+const db = createClient({
+  url: process.env.TURSO_DATABASE_URL || 'file:' + (process.env.DB_PATH || path.join(__dirname, 'codes.db')),
+  authToken: process.env.TURSO_AUTH_TOKEN,
+});
+const SCHEMA = `
   CREATE TABLE IF NOT EXISTS codes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     code TEXT UNIQUE NOT NULL,
@@ -29,7 +32,15 @@ db.exec(`
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
   );
-`);
+`;
+let ready = null;
+function init() {
+  if (!ready) ready = db.executeMultiple(SCHEMA);
+  return ready;
+}
+async function dbAll(sql, args) { await init(); return (await db.execute({ sql, args: args || [] })).rows; }
+async function dbGet(sql, args) { return (await dbAll(sql, args))[0]; }
+async function dbRun(sql, args) { await init(); const r = await db.execute({ sql, args: args || [] }); return { changes: r.rowsAffected }; }
 
 // ---------- كلمة السر (scrypt hash) ----------
 function hashPassword(password, salt) {
@@ -44,8 +55,8 @@ function verifyPassword(password, stored) {
   return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(candidate, 'hex'));
 }
 
-function getAdminHash() {
-  const row = db.prepare("SELECT value FROM settings WHERE key = 'admin_password_hash'").get();
+async function getAdminHash() {
+  const row = (await dbGet("SELECT value FROM settings WHERE key = 'admin_password_hash'", []));
   return row ? row.value : null;
 }
 
@@ -75,25 +86,25 @@ function send(res, status, obj) {
   res.end(body);
 }
 
-function getSession(req) {
+async function getSession(req) {
   const cookie = req.headers.cookie || '';
   const match = cookie.match(/session=([a-f0-9]+)/);
   if (!match) return null;
-  const row = db.prepare('SELECT token FROM sessions WHERE token = ?').get(match[1]);
+  const row = (await dbGet('SELECT token FROM sessions WHERE token = ?', [match[1]]));
   return row ? match[1] : null;
 }
 
-function requireAdmin(req, res) {
-  if (!getSession(req)) {
+async function requireAdmin(req, res) {
+  if (!await getSession(req)) {
     send(res, 401, { ok: false, error: 'unauthorized' });
     return false;
   }
   return true;
 }
 
-function loginResponse(res) {
+async function loginResponse(res) {
   const token = crypto.randomBytes(24).toString('hex');
-  db.prepare('INSERT INTO sessions (token, created_at) VALUES (?, ?)').run(token, now());
+  (await dbRun('INSERT INTO sessions (token, created_at) VALUES (?, ?)', [token, now()]));
   res.writeHead(200, {
     'Content-Type': 'application/json; charset=utf-8',
     'Set-Cookie': `session=${token}; HttpOnly; Path=/; Max-Age=604800; SameSite=Strict`,
@@ -104,10 +115,10 @@ function loginResponse(res) {
 const now = () => new Date().toISOString();
 
 // ---------- السيرفر ----------
-const server = http.createServer(async (req, res) => {
+async function handler(req, res) {
   const url = new URL(req.url, `http://localhost:${PORT}`);
   const route = `${req.method} ${url.pathname}`;
-  const needsSetup = !getAdminHash();
+  const needsSetup = !await getAdminHash();
 
   try {
     // ===== صفحات الواجهة =====
@@ -118,7 +129,7 @@ const server = http.createServer(async (req, res) => {
     // لوحة الأدمن - محمية بتسجيل الدخول
     if (route === 'GET /admin' || route === 'GET /index.html') {
       if (needsSetup) return redirect(res, '/setup.html');
-      if (!getSession(req)) return redirect(res, '/login.html');
+      if (!await getSession(req)) return redirect(res, '/login.html');
       return serveFile(res, 'index.html');
     }
     if (route === 'GET /login.html') {
@@ -140,24 +151,23 @@ const server = http.createServer(async (req, res) => {
       if (!password || String(password).length < 6) {
         return send(res, 400, { ok: false, error: 'كلمة السر لازم تكون 6 حروف على الأقل' });
       }
-      db.prepare("INSERT INTO settings (key, value) VALUES ('admin_password_hash', ?)")
-        .run(hashPassword(String(password)));
-      return loginResponse(res);
+      await dbRun("INSERT INTO settings (key, value) VALUES ('admin_password_hash', ?)", [hashPassword(String(password))]);
+      return await loginResponse(res);
     }
 
     // ===== تسجيل دخول الأدمن =====
     if (route === 'POST /api/login') {
-      const stored = getAdminHash();
+      const stored = await getAdminHash();
       const { password } = await parseBody(req);
       if (stored && password && verifyPassword(String(password), stored)) {
-        return loginResponse(res);
+        return await loginResponse(res);
       }
       return send(res, 401, { ok: false, error: 'كلمة السر غير صحيحة' });
     }
 
     if (route === 'POST /api/logout-admin') {
-      const token = getSession(req);
-      if (token) db.prepare('DELETE FROM sessions WHERE token = ?').run(token);
+      const token = await getSession(req);
+      if (token) (await dbRun('DELETE FROM sessions WHERE token = ?', [token]));
       res.writeHead(200, {
         'Content-Type': 'application/json; charset=utf-8',
         'Set-Cookie': 'session=; HttpOnly; Path=/; Max-Age=0',
@@ -167,45 +177,43 @@ const server = http.createServer(async (req, res) => {
 
     // تغيير كلمة السر (لازم تكون مسجل دخول)
     if (route === 'POST /api/change-password') {
-      if (!requireAdmin(req, res)) return;
+      if (!await requireAdmin(req, res)) return;
       const { current_password, new_password } = await parseBody(req);
-      const stored = getAdminHash();
+      const stored = await getAdminHash();
       if (!current_password || !verifyPassword(String(current_password), stored)) {
         return send(res, 401, { ok: false, error: 'كلمة السر الحالية غير صحيحة' });
       }
       if (!new_password || String(new_password).length < 6) {
         return send(res, 400, { ok: false, error: 'كلمة السر الجديدة لازم تكون 6 حروف على الأقل' });
       }
-      db.prepare("UPDATE settings SET value = ? WHERE key = 'admin_password_hash'")
-        .run(hashPassword(String(new_password)));
+      await dbRun("UPDATE settings SET value = ? WHERE key = 'admin_password_hash'", [hashPassword(String(new_password))]);
       return send(res, 200, { ok: true });
     }
 
     // ===== إدارة الأكواد (لوحة الأدمن، محمية بتسجيل الدخول) =====
     if (route === 'GET /api/codes') {
-      if (!requireAdmin(req, res)) return;
-      const rows = db.prepare('SELECT * FROM codes ORDER BY id DESC').all();
+      if (!await requireAdmin(req, res)) return;
+      const rows = (await dbAll('SELECT * FROM codes ORDER BY id DESC', []));
       return send(res, 200, { ok: true, codes: rows });
     }
 
     if (route === 'POST /api/codes') {
-      if (!requireAdmin(req, res)) return;
+      if (!await requireAdmin(req, res)) return;
       const { student_name } = await parseBody(req);
       if (!student_name || !student_name.trim()) {
         return send(res, 400, { ok: false, error: 'اسم الطالب مطلوب' });
       }
       let code;
-      do { code = generateCode(); } while (db.prepare('SELECT 1 FROM codes WHERE code = ?').get(code));
-      db.prepare('INSERT INTO codes (code, student_name, created_at) VALUES (?, ?, ?)')
-        .run(code, student_name.trim(), now());
-      const row = db.prepare('SELECT * FROM codes WHERE code = ?').get(code);
+      do { code = generateCode(); } while ((await dbGet('SELECT 1 FROM codes WHERE code = ?', [code])));
+      (await dbRun('INSERT INTO codes (code, student_name, created_at) VALUES (?, ?, ?)', [code, student_name.trim(), now()]));
+      const row = (await dbGet('SELECT * FROM codes WHERE code = ?', [code]));
       return send(res, 201, { ok: true, code: row });
     }
 
     const deleteMatch = url.pathname.match(/^\/api\/codes\/(\d+)$/);
     if (deleteMatch && req.method === 'DELETE') {
-      if (!requireAdmin(req, res)) return;
-      const info = db.prepare('DELETE FROM codes WHERE id = ?').run(Number(deleteMatch[1]));
+      if (!await requireAdmin(req, res)) return;
+      const info = (await dbRun('DELETE FROM codes WHERE id = ?', [Number(deleteMatch[1])]));
       if (info.changes === 0) return send(res, 404, { ok: false, error: 'الكود غير موجود' });
       return send(res, 200, { ok: true });
     }
@@ -213,9 +221,8 @@ const server = http.createServer(async (req, res) => {
     // فك ربط الجهاز من اللوحة (إعادة تعيين)
     const resetMatch = url.pathname.match(/^\/api\/codes\/(\d+)\/reset-device$/);
     if (resetMatch && req.method === 'POST') {
-      if (!requireAdmin(req, res)) return;
-      db.prepare('UPDATE codes SET device_id = NULL, activated_at = NULL WHERE id = ?')
-        .run(Number(resetMatch[1]));
+      if (!await requireAdmin(req, res)) return;
+      (await dbRun('UPDATE codes SET device_id = NULL, activated_at = NULL WHERE id = ?', [Number(resetMatch[1])]));
       return send(res, 200, { ok: true });
     }
 
@@ -225,16 +232,15 @@ const server = http.createServer(async (req, res) => {
     if (route === 'POST /api/activate') {
       const { code, device_id } = await parseBody(req);
       if (!code || !device_id) return send(res, 400, { ok: false, error: 'code_and_device_required' });
-      const row = db.prepare('SELECT * FROM codes WHERE code = ?').get(String(code).trim().toUpperCase());
+      const row = (await dbGet('SELECT * FROM codes WHERE code = ?', [String(code).trim().toUpperCase()]));
       if (!row) return send(res, 404, { ok: false, error: 'invalid_code' });
       if (row.device_id && row.device_id !== device_id) {
         return send(res, 409, { ok: false, error: 'code_in_use_on_another_device' });
       }
       if (!row.device_id) {
-        db.prepare('UPDATE codes SET device_id = ?, activated_at = ?, last_seen_at = ? WHERE id = ?')
-          .run(device_id, now(), now(), row.id);
+        (await dbRun('UPDATE codes SET device_id = ?, activated_at = ?, last_seen_at = ? WHERE id = ?', [device_id, now(), now(), row.id]));
       } else {
-        db.prepare('UPDATE codes SET last_seen_at = ? WHERE id = ?').run(now(), row.id);
+        (await dbRun('UPDATE codes SET last_seen_at = ? WHERE id = ?', [now(), row.id]));
       }
       return send(res, 200, { ok: true, student_name: row.student_name });
     }
@@ -243,9 +249,9 @@ const server = http.createServer(async (req, res) => {
     if (route === 'POST /api/validate') {
       const { code, device_id } = await parseBody(req);
       if (!code || !device_id) return send(res, 400, { ok: false, error: 'code_and_device_required' });
-      const row = db.prepare('SELECT * FROM codes WHERE code = ?').get(String(code).trim().toUpperCase());
+      const row = (await dbGet('SELECT * FROM codes WHERE code = ?', [String(code).trim().toUpperCase()]));
       if (!row || row.device_id !== device_id) return send(res, 403, { ok: false, error: 'not_activated' });
-      db.prepare('UPDATE codes SET last_seen_at = ? WHERE id = ?').run(now(), row.id);
+      (await dbRun('UPDATE codes SET last_seen_at = ? WHERE id = ?', [now(), row.id]));
       return send(res, 200, { ok: true, student_name: row.student_name });
     }
 
@@ -253,9 +259,9 @@ const server = http.createServer(async (req, res) => {
     if (route === 'POST /api/logout') {
       const { code, device_id } = await parseBody(req);
       if (!code || !device_id) return send(res, 400, { ok: false, error: 'code_and_device_required' });
-      const row = db.prepare('SELECT * FROM codes WHERE code = ?').get(String(code).trim().toUpperCase());
+      const row = (await dbGet('SELECT * FROM codes WHERE code = ?', [String(code).trim().toUpperCase()]));
       if (!row || row.device_id !== device_id) return send(res, 403, { ok: false, error: 'not_activated' });
-      db.prepare('UPDATE codes SET device_id = NULL, activated_at = NULL WHERE id = ?').run(row.id);
+      (await dbRun('UPDATE codes SET device_id = NULL, activated_at = NULL WHERE id = ?', [row.id]));
       return send(res, 200, { ok: true });
     }
 
@@ -263,26 +269,29 @@ const server = http.createServer(async (req, res) => {
   } catch (err) {
     send(res, 500, { ok: false, error: 'server_error' });
   }
-});
+}
 
 function redirect(res, location) {
   res.writeHead(302, { Location: location });
   res.end();
 }
 
-function serveFile(res, file) {
-  const filePath = path.join(__dirname, file);
-  fs.readFile(filePath, (err, content) => {
-    if (err) {
-      res.writeHead(404);
-      return res.end('Not found');
-    }
+async function serveFile(res, file) {
+  try {
+    const content = await fs.promises.readFile(path.join(__dirname, file));
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(content);
-  });
+  } catch (err) {
+    res.writeHead(404);
+    res.end('Not found');
+  }
 }
 
-server.listen(PORT, () => {
-  console.log(`اللوحة شغالة على http://localhost:${PORT}`);
-  if (!getAdminHash()) console.log('أول تشغيل: افتح الرابط واعمل كلمة السر بتاعتك.');
-});
+module.exports = handler;
+
+// تشغيل محلي: node server.js  (على Vercel بيتشغل كـ function)
+if (require.main === module) {
+  http.createServer(handler).listen(PORT, () => {
+    console.log(`اللوحة شغالة على http://localhost:${PORT}`);
+  });
+}
